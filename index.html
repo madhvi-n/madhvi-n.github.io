@@ -1,188 +1,1248 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <title>Portfolio | Madhvi Nandanwar</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link href="style.css" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Madhvi Nandanwar | Senior Backend Engineer &amp; Generative AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script>
+        (function () {
+            var t; try { t = localStorage.getItem('theme') } catch (e) { }
+            if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #000000;
+            --bg2: #0b0614;
+            --card: #120a20;
+            --line: #2a1b45;
+            --text: #ece6f7;
+            --muted: #9a8db5;
+            --p: #8b5cf6;
+            --p2: #c4b5fd;
+            --glow: rgba(139, 92, 246, .35);
+            --head: rgba(0, 0, 0, .8);
+            --chip: #1b1030;
+            --field: #07030f;
+            --contact-end: #150a2b;
+            --overlay: rgba(0, 0, 0, .7);
+            --metric: #d8b4fe;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 32px rgba(139, 92, 246, .28);
+            --sans: "Space Grotesk", system-ui, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #000000;
+                --text: #ece6f7
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #000000;
+            --text: #ece6f7
+        }
+
+        :root[data-theme="light"] {
+            color-scheme: light;
+            --bg: #faf9ff;
+            --bg2: #f1ecfb;
+            --card: #ffffff;
+            --line: #ddd3f0;
+            --text: #1a1030;
+            --muted: #5f5478;
+            --p: #7c3aed;
+            --p2: #6d28d9;
+            --glow: rgba(124, 58, 237, .18);
+            --head: rgba(250, 249, 255, .85);
+            --chip: #efe8fc;
+            --field: #ffffff;
+            --contact-end: #e9defb;
+            --overlay: rgba(20, 10, 40, .4);
+            --metric: #6d28d9;
+            --proj-shadow: 0 14px 34px rgba(76, 29, 149, .18), 0 4px 12px rgba(76, 29, 149, .10);
+        }
+
+        .term {
+            color: #ece6f7;
+            --line: #2a1b45;
+            --muted: #9a8db5;
+            --p: #8b5cf6;
+            --p2: #c4b5fd;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 76px)
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            line-height: 1.6;
+            overflow-x: hidden
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            z-index: 60
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--p2);
+            outline-offset: 3px;
+            border-radius: 6px
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        section {
+            padding: 96px 0
+        }
+
+        h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin: 0 0 8px;
+            letter-spacing: -.02em
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: 0 0 40px;
+            max-width: 56ch
+        }
+
+        .mono {
+            font-family: var(--mono)
+        }
+
+        /* nav */
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 50;
+            background: var(--head);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px
+        }
+
+        .logo {
+            font-family: var(--mono);
+            font-weight: 500
+        }
+
+        .logo b {
+            color: var(--p2)
+        }
+
+        nav ul {
+            display: flex;
+            gap: 26px;
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        nav ul a {
+            color: var(--muted);
+            font-size: 15px;
+            transition: color .2s
+        }
+
+        nav ul a:hover,
+        nav ul a.on {
+            color: var(--p2)
+        }
+
+        .kbd {
+            font-family: var(--mono);
+            font-size: 12px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 4px 8px;
+            color: var(--muted);
+            background: var(--bg2);
+            cursor: pointer
+        }
+
+        @media(max-width:760px) {
+            nav ul {
+                display: none
+            }
+        }
+
+        /* hero */
+        .hero {
+            padding: 88px 0 72px;
+            position: relative
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 560px;
+            height: 560px;
+            right: -160px;
+            top: -120px;
+            background: radial-gradient(closest-side, var(--glow), transparent);
+            pointer-events: none
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 48px;
+            align-items: center;
+            position: relative
+        }
+
+        @media(max-width:860px) {
+            .hero-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--line);
+            background: var(--bg2);
+            border-radius: 99px;
+            padding: 6px 14px;
+            font-size: 14px;
+            color: var(--p2)
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #a3e635;
+            box-shadow: 0 0 10px #a3e635
+        }
+
+        h1 {
+            font-size: clamp(40px, 7vw, 72px);
+            line-height: 1.02;
+            letter-spacing: -.035em;
+            margin: 22px 0 18px
+        }
+
+        h1 span {
+            color: var(--p2)
+        }
+
+        .lead {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 50ch
+        }
+
+        .btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 500;
+            border: 1px solid var(--line);
+            transition: transform .15s, box-shadow .2s, border-color .2s;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            color: var(--text);
+            background: transparent
+        }
+
+        .btn.pri {
+            background: var(--p);
+            border-color: var(--p);
+            color: #fff;
+            box-shadow: 0 0 28px var(--glow)
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--p2)
+        }
+
+        /* terminal (the memorable element) */
+        .term {
+            background: #07030f;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: 0 0 60px rgba(139, 92, 246, .18);
+            overflow: hidden
+        }
+
+        .term-bar {
+            display: flex;
+            gap: 7px;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--line);
+            align-items: center
+        }
+
+        .term-bar i {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--line)
+        }
+
+        .term-bar i:first-child {
+            background: var(--p)
+        }
+
+        .term-bar span {
+            margin-left: auto;
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        pre {
+            margin: 0;
+            padding: 18px;
+            font-family: var(--mono);
+            font-size: 13.5px;
+            line-height: 1.75;
+            min-height: 290px;
+            white-space: pre-wrap;
+            overflow-x: auto
+        }
+
+        .k {
+            color: #c084fc
+        }
+
+        .s {
+            color: #a5b4fc
+        }
+
+        .c {
+            color: #6b5b8c
+        }
+
+        .f {
+            color: #e9d5ff
+        }
+
+        .n {
+            color: #f0abfc
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background: var(--p2);
+            vertical-align: -2px;
+            animation: blink 1s steps(1) infinite
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+
+        /* stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--bg2);
+            margin-top: 64px
+        }
+
+        .stats div {
+            padding: 22px;
+            border-right: 1px solid var(--line)
+        }
+
+        .stats div:last-child {
+            border: 0
+        }
+
+        .stats b {
+            display: block;
+            font-size: 30px;
+            color: var(--p2);
+            letter-spacing: -.02em
+        }
+
+        .stats span {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        @media(max-width:700px) {
+            .stats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .stats div:nth-child(2) {
+                border-right: 0
+            }
+
+            .stats div:nth-child(-n+2) {
+                border-bottom: 1px solid var(--line)
+            }
+        }
+
+        /* skills */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px
+        }
+
+        .skill {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 32px
+        }
+
+        .skill h3 {
+            margin: 0 0 22px;
+            font-size: 18px
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .chip {
+            font-family: var(--mono);
+            font-size: 12.5px;
+            padding: 5px 11px;
+            border-radius: 7px;
+            background: var(--chip);
+            border: 1px solid var(--line);
+            color: var(--p2)
+        }
+
+        .skill .chips {
+            gap: 12px
+        }
+
+        .skill .chip {
+            padding: 7px 14px
+        }
+
+        /* projects */
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 26px
+        }
+
+        .filters button {
+            font-family: var(--mono);
+            font-size: 13px;
+            padding: 7px 14px;
+            border-radius: 99px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer
+        }
+
+        .filters button.on {
+            background: var(--p);
+            border-color: var(--p);
+            color: #fff
+        }
+
+        .group-label {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--muted);
+            margin: 8px 0 14px
+        }
+
+        .proj-group+.proj-group {
+            margin-top: 40px
+        }
+
+        .proj-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+            gap: 20px
+        }
+
+        .proj {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: border-color .2s, box-shadow .2s
+        }
+
+        .proj:hover {
+            border-color: var(--p);
+            box-shadow: var(--proj-shadow)
+        }
+
+        .proj h3 {
+            margin: 0;
+            font-size: 20px
+        }
+
+        .proj p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px
+        }
+
+        .metric {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--metric)
+        }
+
+        .links {
+            margin-top: auto;
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+            color: var(--p2)
+        }
+
+        .links a:hover {
+            text-decoration: underline
+        }
+
+        /* timeline */
+        .tl {
+            position: relative;
+            margin-left: 8px;
+            padding-left: 34px;
+            border-left: 2px solid var(--line)
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 38px
+        }
+
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            left: -43px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 3px solid var(--p);
+            box-shadow: 0 0 14px var(--glow)
+        }
+
+        .tl-item .when {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--p2)
+        }
+
+        .tl-item h3 {
+            margin: 4px 0 2px;
+            font-size: 20px
+        }
+
+        .tl-item .org {
+            color: var(--muted);
+            margin-bottom: 10px
+        }
+
+        .tl-item ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted)
+        }
+
+        .tl-item li {
+            margin-bottom: 4px
+        }
+
+        /* blog */
+        .blog-list {
+            display: grid;
+            gap: 14px
+        }
+
+        details {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 0
+        }
+
+        summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 20px 24px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        summary::-webkit-details-marker {
+            display: none
+        }
+
+        summary h3 {
+            margin: 0 0 4px;
+            font-size: 19px
+        }
+
+        summary small {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 12.5px
+        }
+
+        summary::after {
+            content: "+";
+            font-size: 24px;
+            color: var(--p2);
+            transition: transform .25s
+        }
+
+        details[open] summary::after {
+            transform: rotate(45deg)
+        }
+
+        details[open] {
+            border-color: var(--p)
+        }
+
+        .post {
+            padding: 0 24px 22px;
+            color: var(--muted)
+        }
+
+        .post code {
+            font-family: var(--mono);
+            background: var(--chip);
+            padding: 2px 6px;
+            border-radius: 5px;
+            color: var(--p2);
+            font-size: 13px
+        }
+
+        /* extras */
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+
+        @media(max-width:760px) {
+            .two {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .quote {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 24px
+        }
+
+        .quote p {
+            margin: 0 0 14px;
+            font-size: 17px
+        }
+
+        .quote span {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .heat {
+            display: grid;
+            grid-template-columns: repeat(26, 1fr);
+            gap: 4px;
+            margin-top: 6px
+        }
+
+        .heat i {
+            aspect-ratio: 1;
+            border-radius: 3px;
+            background: #1b1030
+        }
+
+        /* contact */
+        .contact {
+            background: linear-gradient(160deg, var(--bg2), var(--contact-end));
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px
+        }
+
+        @media(max-width:800px) {
+            .contact {
+                grid-template-columns: 1fr;
+                padding: 26px
+            }
+        }
+
+        form {
+            display: grid;
+            gap: 14px
+        }
+
+        label {
+            font-size: 14px;
+            color: var(--muted);
+            display: grid;
+            gap: 6px
+        }
+
+        input,
+        textarea {
+            background: var(--field);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: var(--text);
+            font: inherit
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--p)
+        }
+
+        .socials {
+            display: grid;
+            gap: 10px;
+            margin-top: 22px
+        }
+
+        .socials a {
+            color: var(--p2)
+        }
+
+        .socials a:hover {
+            text-decoration: underline
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 30px 0;
+            color: var(--muted);
+            font-size: 14px;
+            text-align: center
+        }
+
+        /* command palette */
+        #pal {
+            position: fixed;
+            inset: 0;
+            background: var(--overlay);
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 15vh;
+            z-index: 100
+        }
+
+        #pal.open {
+            display: flex
+        }
+
+        .pal-box {
+            width: min(480px, 92vw);
+            background: var(--card);
+            border: 1px solid var(--p);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 0 60px var(--glow)
+        }
+
+        .pal-box input {
+            width: 100%;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            border-radius: 0;
+            padding: 16px
+        }
+
+        .pal-box a {
+            display: block;
+            padding: 12px 18px;
+            color: var(--muted)
+        }
+
+        .pal-box a:hover,
+        .pal-box a:focus {
+            background: var(--chip);
+            color: var(--p2);
+            outline: none
+        }
+
+        /* one deliberate entrance: hero only */
+        .hero .wrap {
+            animation: rise .8s ease both
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(16px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                scroll-behavior: auto !important;
+                transition: none !important
+            }
+        }
+    </style>
 </head>
 
 <body>
-  <div id="bg-image"></div>
 
-  <div class="profile-section">
-    <div class="profile-image">
-      <img class="avatar" src="./images/avatar.png">
-    </div>
-
-    <div class="info">
-      <div class="divider--1"></div>
-      <h1 class="text-white">Madhvi Nandanwar</h1>
-      <h3 class="text-grey">Software Engineer | Backend Developer | Full Stack Developer</h3>
-    </div>
-  </div>
-
-  <div id="wrapper">
-    <div id="about-me">
-      <div class="divider--1"></div>
-      <h1>About Me</h1>
-      <h3>Passionate Backend Developer with <b>6+ years of experience</b> in building scalable web applications,
-        optimizing system performance, and leading backend migrations. Proficient in <b>Python, Django, Java (Vert.x),
-          REST APIs, and microservices</b>, I specialize in architecting secure, high-performance solutions.</h3>
-    </div>
-
-    <div id="skills-tech">
-      <div class="divider--1"></div>
-      <h1>Skills & Technologies</h1>
-      <h3><i class="fa-solid fa-cube"></i> <b>Programming Languages: </b> Python, Java </h3>
-      <h3><i class="fa-solid fa-cube"></i> <b>Frameworks: </b> Django, Django Rest Framework, FastAPI, Java Vert.x</h3>
-      <h3><i class="fa-solid fa-cube"></i> <b>Backend Architecture: </b> Microservices, REST APIs, OOP, ORM</h3>
-      <h3><i class="fa-solid fa-cube"></i> <b>Security: </b> Authentication, OAuth, JWT, Role-Based Access Control</h3>
-      <h3><i class="fa-solid fa-cube"></i> <b>Databases: </b> PostgreSQL, MySQL, Redis</h3>
-      <h3><i class="fa-solid fa-cube"></i> <b>DevOps & Cloud: </b> Docker, GCP (CloudRun, PubSub), CI/CD, Linux (Ubuntu,
-        Debian)</h3>
-      <h3><i class="fa-solid fa-cube"></i> <b>Message Queues & Task Schedulers: </b> Celery, RabbitMQ, Google Scheduler
-      </h3>
-      <h3><i class="fa-solid fa-cube"></i> <b>Version Control & Collaboration: </b> Git, Gitlab, Bitbucket, Jira</h3>
-    </div>
-
-    <div id="work-timeline">
-      <div class="divider--1"></div>
-      <h1>Work Experience</h1>
-
-      <h3> <i class="fa-solid fa-cube"></i> Software Development Engineer (L2) | Miko.ai (2023 - 2025)</h3>
-      <h3><i class="fa-solid fa-cube"></i> Python Developer | Freelance (2022 - 2023)</h3>
-      <h3><i class="fa-solid fa-cube"></i> Full Stack Developer | UNI.xyz (2020 - 2021)</h3>
-      <h3><i class="fa-solid fa-cube"></i> Jr. Full Stack Developer | UNI.xyz (2018 - 2020)</h3>
-    </div>
-
-    <div id="projects">
-      <div class="divider--1"></div>
-      <h1>Projects & Contributions</h1>
-
-      <ol>
-        <li>
-          <h3><b>Subscription Management System (Miko.ai)</b> </h3>
-          <ul>
-            <li> Migrated and optimized the Django-based subscription flow, reducing payment failures and improving user
-              engagement. </li>
-            <li> Designed API endpoints for handling user subscriptions, renewals, and cancellations. </li>
-          </ul>
-        </li>
-        <li>
-          <h3><b>Large-Scale System Migration (Miko.ai)</b> </h3>
-          <ul>
-            <li> Led the migration from Django to Java Vert.x, ensuring performance optimization and minimal downtime.
-            </li>
-            <li> Rebuilt microservices architecture, improving scalability and reducing response time. </li>
-          </ul>
-        </li>
-        <li>
-          <h3><b>Automated Task Scheduling with Google Scheduler & Celery (Miko.ai)</b> </h3>
-          <ul>
-            <li> Developed a task automation system using Google Scheduler, Celery, and Redis, optimizing cron jobs &
-              background tasks. </li>
-          </ul>
-        </li>
-        <li>
-          <h3> <b>Event Management Platform (UNI.xyz)</b> </h3>
-          <ul>
-            <li> Built a high-traffic event platform supporting 10,000+ users, integrating multiple APIs for seamless
-              event
-              registrations. </li>
-          </ul>
-        </li>
-      </ol>
-    </div>
-
-    <div class="" id="learning-projects">
-      <div class="divider--1"></div>
-      <h1>Learning Projects</h1>
-
-      <div class="projects-container">
-        <div class="project">
-          <img src="images/projects/django_reddit.svg" alt="Django Reddit">
-          <div class="project-content">
-            <h2 class="mt-0 pl-1"><b>Django Reddit</b></h2>
-            <ul>
-              <li>A feature-rich Reddit clone built using Django for the backend and Angular for the frontend.</li>
-              <li>Tech Stack: Python, Django, Django REST framework, PostgreSQL/SQLite, Angular</li>
-              <li>Github: <a href="https://github.com/madhvi-n/django-reddit/" target="_blank">Repo Link</a></li>
-            </ul>
-          </div>
+    <header>
+        <div class="wrap">
+            <nav aria-label="Main">
+                <a href="#top" class="logo">madhvi<b>.</b>py</a>
+                <ul>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div style="display:flex;gap:8px">
+                    <button class="kbd" id="themeBtn" aria-label="Switch to light mode"
+                        title="Toggle day / night mode">☀</button>
+                    <button class="kbd" id="palBtn" aria-label="Open quick navigation">Ctrl K</button>
+                </div>
+            </nav>
         </div>
+    </header>
 
-        <div class="project">
-          <img src="images/projects/ai_roadmap_gen.svg" alt="AI Roadmap Generator">
-          <div class="project-content">
-            <h2 class="mt-0 pl-1"><b>AI Roadmap Generator</b></h2>
-            <ul>
-              <li>An AI-powered roadmap generator that creates structured learning paths using OpenAI/Mistral AI.</li>
-              <li>Supports Google OAuth for uploading roadmaps to Google Docs and saving them in GitHub.</li>
-              <li>Tech Stack: FastAPI, PostgreSQL, OpenAI/Mistral, Google/GitHub OAuth, React 19, TypeScript</li>
-              <li>Github: <a href="https://github.com/madhvi-n/ai-roadmap-generator" target="_blank">Repo Link</a></li>
-            </ul>
-          </div>
-        </div>
+    <main id="top">
+        <section class="hero">
+            <div class="wrap">
+                <div class="hero-grid">
+                    <div>
+                        <span class="status"><span class="dot"></span>Open to opportunities</span>
+                        <h1>Hi, I’m Madhvi. I build <span>robust backend systems</span> and shape <span>AI-powered
+                                solutions.</span>
+                        </h1>
+                        <p class="lead">Backend Engineer and Python Developer with 7+ years building secure,
+                            production-grade systems in Python, Django, FastAPI and cloud-native microservices. I’ve led
+                            large-scale migrations, including a full Django → Java Vert.x transition, and care about
+                            system design, clean APIs and code that’s built to last.</p>
+                        <div class="btns">
+                            <a class="btn pri" href="#projects">View projects</a>
+                            <a class="btn" href="#contact">Get in touch</a>
+                        </div>
+                    </div>
+                    <div class="term" aria-label="Code sample">
+                        <div class="term-bar"><i></i><i></i><i></i><span>agent.py</span></div>
+                        <pre id="code" aria-live="off"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <div class="project">
-          <img src="images/projects/snaplink.svg" alt="SnapLink">
-          <div class="project-content">
-            <h2 class="mt-0 pl-1"><b>SnapLink</b></h2>
-            <ul>
-              <li>A powerful URL shortener built with Django and React. Supports link tracking.</li>
-              <li>Tech Stack: Django, PostgreSQL, Redis, React 19, TypeScript</li>
-              <li>Github: <a href="https://github.com/madhvi-n/snaplink" target="_blank">Repo Link</a></li>
-              <li>Demo: <a href="https://madhvi-n.github.io/snaplink/" target="_blank">Live Demo</a></li>
-            </ul>
-          </div>
-        </div>
+        <section id="skills">
+            <div class="wrap">
+                <h2>Skills</h2>
+                <p class="sub">The tools I reach for to build secure, high-performance backends.</p>
+                <div class="skill-grid">
+                    <div class="skill">
+                        <h3>Languages &amp; Frameworks</h3>
+                        <div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span
+                                class="chip">Django</span><span class="chip">FastAPI</span><span
+                                class="chip">Vert.x</span><span class="chip">DRF</span></div>
+                    </div>
+                    <div class="skill">
+                        <h3>AI &amp; Generative AI</h3>
+                        <div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">AI
+                                Workflows</span><span class="chip">Gemini</span><span class="chip">Claude</span><span
+                                class="chip">Generative AI</span><span class="chip">LLM Integration</span></div>
+                    </div>
+                    <div class="skill">
+                        <h3>Databases &amp; Queues</h3>
+                        <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span
+                                class="chip">Redis</span><span class="chip">Chroma</span><span
+                                class="chip">FAISS</span><span class="chip">Celery</span><span
+                                class="chip">RabbitMQ</span></div>
+                    </div>
+                    <div class="skill">
+                        <h3>Cloud &amp; DevOps</h3>
+                        <div class="chips"><span class="chip">GCP</span><span class="chip">Docker</span><span
+                                class="chip">CloudRun</span><span class="chip">PubSub</span><span
+                                class="chip">CI/CD</span><span class="chip">Linux</span></div>
+                    </div>
+                    <div class="skill">
+                        <h3>Architecture &amp; Security</h3>
+                        <div class="chips"><span class="chip">Microservices</span><span class="chip">REST</span><span
+                                class="chip">OAuth</span><span class="chip">JWT</span><span class="chip">RBAC</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <div class="project">
-          <img src="images/projects/postify.svg" alt="SnapLink">
-          <div class="project-content">
-            <h2 class="mt-0 pl-1"><b>Postify</b></h2>
-            <ul>
-              <li>Postify is a Django-powered blogging app with GraphQL for seamless and efficient content management.
-              </li>
-              <li>Tech Stack: Django, PostgreSQL, GraphQL</li>
-              <li>Github: <a href="https://github.com/madhvi-n/postify" target="_blank">Repo Link</a></li>
-            </ul>
-          </div>
+        <section id="projects">
+            <div class="wrap">
+                <h2>Projects</h2>
+                <p class="sub">Production work from my roles, plus projects I built to learn.</p>
+                <div class="filters" role="group" aria-label="Filter projects">
+                    <button class="on" data-f="all">All</button>
+                    <button data-f="backend">Backend</button>
+                    <button data-f="ai">AI</button>
+                </div>
+                <div class="proj-group">
+                    <div class="group-label">Work projects</div>
+                    <div class="proj-grid" id="projGrid">
+                        <article class="proj" data-t="backend">
+                            <h3>Subscription Management System</h3>
+                            <p>Migrated and optimized the Django-based subscription flow, reducing payment failures.
+                                Designed API endpoints for subscriptions, renewals and cancellations.</p>
+                            <div class="metric">Miko.ai</div>
+                            <div class="chips"><span class="chip">Django</span><span class="chip">PostgreSQL</span><span
+                                    class="chip">REST API</span></div>
+
+                        </article>
+                        <article class="proj" data-t="backend">
+                            <h3>Large-Scale System Migration</h3>
+                            <p>Led full migration from Django to Java Vert.x with minimal downtime. Rebuilt
+                                microservices architecture, improving scalability and cutting response time.</p>
+                            <div class="metric">Miko.ai</div>
+                            <div class="chips"><span class="chip">Java</span><span class="chip">Vert.x</span><span
+                                    class="chip">Microservices</span></div>
+
+                        </article>
+                        <article class="proj" data-t="backend">
+                            <h3>Task Automation System</h3>
+                            <p>Built automated task scheduling with Google Scheduler, Celery and Redis, optimizing cron
+                                jobs and background task management.</p>
+                            <div class="metric">Miko.ai</div>
+                            <div class="chips"><span class="chip">Celery</span><span class="chip">Redis</span><span
+                                    class="chip">GCP Scheduler</span></div>
+
+                        </article>
+                        <article class="proj" data-t="backend">
+                            <h3>Event Management Platform</h3>
+                            <p>Built a high-traffic platform supporting 10,000+ users with multiple API integrations for
+                                seamless event registrations.</p>
+                            <div class="metric">UNI.xyz · 10,000+ users</div>
+                            <div class="chips"><span class="chip">Django</span><span class="chip">REST API</span><span
+                                    class="chip">PostgreSQL</span></div>
+
+                        </article>
+                    </div>
+                </div>
+                <div class="proj-group">
+                    <div class="group-label">Learning projects</div>
+                    <div class="proj-grid">
+                        <article class="proj" data-t="ai learning">
+                            <h3>AI Roadmap Generator</h3>
+                            <p>AI-powered learning path generator using OpenAI/Mistral. Supports Google OAuth and GitHub
+                                export.</p>
+                            <div class="chips"><span class="chip">FastAPI</span><span class="chip">React</span><span
+                                    class="chip">TypeScript</span></div>
+                            <div class="links"><a href="https://github.com/madhvi-n/ai-roadmap-generator"
+                                    target="_blank" rel="noopener">GitHub ↗</a></div>
+                        </article>
+                        <article class="proj" data-t="backend learning">
+                            <h3>SnapLink</h3>
+                            <p>URL shortener with link tracking, built with a Django backend, Redis and a React
+                                frontend.</p>
+                            <div class="chips"><span class="chip">Django</span><span class="chip">Redis</span><span
+                                    class="chip">React</span></div>
+                            <div class="links"><a href="https://madhvi-n.github.io/snaplink/" target="_blank"
+                                    rel="noopener">Demo ↗</a></div>
+                        </article>
+                        <article class="proj" data-t="backend learning">
+                            <h3>Django Reddit</h3>
+                            <p>Feature-rich Reddit clone with Django backend and Angular frontend.</p>
+                            <div class="chips"><span class="chip">Django</span><span class="chip">Angular</span><span
+                                    class="chip">DRF</span></div>
+                            <div class="links"><a href="https://github.com/madhvi-n/django-reddit/" target="_blank"
+                                    rel="noopener">GitHub ↗</a></div>
+                        </article>
+                        <article class="proj" data-t="backend learning">
+                            <h3>Postify</h3>
+                            <p>Blogging app powered by Django with GraphQL for content management.</p>
+                            <div class="chips"><span class="chip">Django</span><span class="chip">PostgreSQL</span><span
+                                    class="chip">GraphQL</span></div>
+                            <div class="links"><a href="https://github.com/madhvi-n/postify" target="_blank"
+                                    rel="noopener">GitHub ↗</a></div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="wrap">
+                <h2>Work timeline</h2>
+                <p class="sub">Where I’ve worked and what I shipped there.</p>
+                <div class="tl">
+                    <div class="tl-item">
+                        <div class="when">2025 – Current</div>
+                        <h3>Senior Backend Engineer | AI Engineer</h3>
+                        <div class="org">Genzeon</div>
+                        <ul>
+                            <li>Leading backend architecture and the AI code generation phase of a migration of 600+
+                                TIBCO 5.x/6.x services to Python for retail client URBN (Urban Outfitters), built on AI
+                                orchestration and RAG.</li>
+                        </ul>
+                    </div>
+                    <div class="tl-item">
+                        <div class="when">2023 – 2025</div>
+                        <h3>Software Development Engineer L2</h3>
+                        <div class="org">Miko.ai</div>
+                        <ul>
+                            <li>Built and maintained core backend systems for an AI-powered children’s companion robot,
+                                including cloud services, device communication and real-time data pipelines.</li>
+                        </ul>
+                    </div>
+                    <div class="tl-item">
+                        <div class="when">2022 – 2023</div>
+                        <h3>Python Developer</h3>
+                        <div class="org">Freelance</div>
+                        <ul>
+                            <li>Delivered end-to-end Python projects for clients across automation, data processing and
+                                web scraping, from requirements gathering to production deployment.</li>
+                        </ul>
+                    </div>
+                    <div class="tl-item">
+                        <div class="when">2018 – 2021</div>
+                        <h3>Full Stack Developer</h3>
+                        <div class="org">UNI.xyz</div>
+                        <ul>
+                            <li>Took ownership of full product features across frontend and backend, collaborating
+                                closely with design and product teams to ship user-facing functionality.</li>
+                            <li>Started as a Jr. Full Stack Developer building UI components and REST API integrations,
+                                growing into broader feature ownership across the stack.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog">
+            <div class="wrap">
+                <h2>Blog</h2>
+                <p class="sub">Notes on backend engineering and building with Generative AI.</p>
+                <div class="quote">
+                    <p>Coming soon</p>
+                    <span>I’m working on my first posts. Check back shortly.</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="wrap">
+                <div class="contact">
+                    <div>
+                        <h2>Let’s build something</h2>
+                        <p class="sub" style="margin-bottom:0">Hiring, freelancing or just curious about a project? Send
+                            a note
+                            and I’ll get back to you.</p>
+                        <div class="socials">
+                            <a href="mailto:madhvinandanwar@gmail.com">madhvinandanwar@gmail.com</a>
+                            <a href="https://github.com/madhvi-n" target="_blank" rel="noopener">GitHub</a>
+                            <a href="https://linkedin.com/in/madhvi-nandanwar" target="_blank"
+                                rel="noopener">LinkedIn</a>
+                            <a href="https://t.me/mayascarlet" target="_blank" rel="noopener">Telegram</a>
+                        </div>
+                    </div>
+                    <form id="form">
+                        <label>Name<input name="name" required autocomplete="name"></label>
+                        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+                        <label>Message<textarea name="msg" rows="5" required></textarea></label>
+                        <button class="btn pri" type="submit">Send message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">Madhvi Nandanwar · India</div>
+    </footer>
+
+    <div id="pal" role="dialog" aria-modal="true" aria-label="Quick navigation">
+        <div class="pal-box">
+            <input id="palIn" placeholder="Jump to…" aria-label="Search sections">
+            <div id="palList"></div>
         </div>
-      </div>
     </div>
-  </div>
 
-  <div class="footer">
-    <a href="https://linkedin.com/in/madhvi-nandanwar" target="_blank">
-      <i class="fa-brands fa-linkedin-in"></i>
-    </a>
+    <script>
+        // Typing terminal
+        const lines = [
+            '<span class="k">from</span> fastapi <span class="k">import</span> FastAPI',
+            '<span class="k">from</span> madhvi <span class="k">import</span> rag, cache',
+            '',
+            'app = <span class="f">FastAPI</span>()',
+            '',
+            '<span class="f">@app.post</span>(<span class="s">"/ask"</span>)',
+            '<span class="k">async def</span> <span class="f">ask</span>(q: <span class="n">str</span>):',
+            '    <span class="c"># cache first, then retrieve, then generate</span>',
+            '    hit = <span class="k">await</span> cache.<span class="f">get</span>(q)',
+            '    <span class="k">if</span> hit: <span class="k">return</span> hit',
+            '    docs = <span class="k">await</span> rag.<span class="f">retrieve</span>(q, k=<span class="n">8</span>)',
+            '    <span class="k">return</span> <span class="k">await</span> rag.<span class="f">answer</span>(q, docs)'
+        ];
+        const el = document.getElementById('code');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function plainLen(h) { return h.replace(/<[^>]+>/g, '').length }
+        function render(n) {
+            let out = '', i = 0, left = n;
+            for (const l of lines) {
+                const len = plainLen(l);
+                if (left >= len) { out += l + '\n'; left -= len + 1; if (left < 0) break }
+                else { // partial line: cut visible chars, close tags crudely
+                    let vis = 0, res = '', inTag = false;
+                    for (const ch of l) {
+                        if (ch === '<') inTag = true;
+                        if (!inTag) { if (vis >= left) break; vis++ }
+                        res += ch; if (ch === '>') inTag = false;
+                    }
+                    const opens = (res.match(/<span/g) || []).length, closes = (res.match(/<\/span>/g) || []).length;
+                    out += res + '</span>'.repeat(Math.max(0, opens - closes)); left = -1; break;
+                }
+            }
+            el.innerHTML = out + '<span class="cursor"></span>';
+        }
+        const total = lines.reduce((a, l) => a + plainLen(l) + 1, 0);
+        if (reduce) { render(total) } else { let n = 0; const t = setInterval(() => { n += 2; render(n); if (n >= total) clearInterval(t) }, 28) }
 
-    <a href="https://github.com/madhvi-n" target="_blank">
-      <i class="fa-brands fa-github"></i>
-    </a>
+        // Project filters
+        document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
+            b.classList.add('on');
+            const f = b.dataset.f;
+            document.querySelectorAll('.proj-grid .proj').forEach(p => {
+                p.style.display = (f === 'all' || p.dataset.t.split(' ').includes(f)) ? '' : 'none';
+            });
+            document.querySelectorAll('.proj-group').forEach(g => {
+                g.style.display = [...g.querySelectorAll('.proj')].some(p => p.style.display !== 'none') ? '' : 'none';
+            });
+        }));
 
-    <a href="mailto:madhvinandanwar@gmail.com">
-      <i class="fa-solid fa-envelope"></i>
-    </a>
+        // Contact: opens the visitor's email app (no server needed)
+        document.getElementById('form').addEventListener('submit', e => {
+            e.preventDefault();
+            const d = new FormData(e.target);
+            const body = encodeURIComponent(d.get('msg') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')');
+            location.href = 'mailto:madhvinandanwar@gmail.com?subject=' + encodeURIComponent('Portfolio enquiry from ' + d.get('name')) + '&body=' + body;
+        });
 
-    <!-- <a href="./assets/Madhvi_Nandanwar.pdf" download="Madhvi_Nandanwar.pdf" target="_blank">
-        <i class="fa-solid fa-file"></i>
-      </a> -->
+        // Active nav link
+        const links = [...document.querySelectorAll('nav ul a')];
+        const io = new IntersectionObserver(es => es.forEach(en => {
+            if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+        }), { rootMargin: '-40% 0px -55% 0px' });
+        document.querySelectorAll('section[id]').forEach(s => io.observe(s));
 
-    <a href="https://t.me/mayascarlet" target="_blank">
-      <i class="fa-solid fa-paper-plane"></i>
-    </a>
+        // Command palette
+        const pal = document.getElementById('pal'), palIn = document.getElementById('palIn'), palList = document.getElementById('palList');
+        const items = [['Skills', '#skills'], ['Projects', '#projects'], ['Experience', '#experience'], ['Blog', '#blog'], ['Contact', '#contact']];
+        function drawPal(q = '') { palList.innerHTML = ''; items.filter(i => i[0].toLowerCase().includes(q.toLowerCase())).forEach(i => { const a = document.createElement('a'); a.href = i[1]; a.textContent = i[0]; a.onclick = closePal; palList.appendChild(a) }) }
+        function openPal() { pal.classList.add('open'); palIn.value = ''; drawPal(); palIn.focus() }
+        function closePal() { pal.classList.remove('open') }
+        document.getElementById('palBtn').onclick = openPal;
 
-  </div>
+        // Day / night mode
+        const themeBtn = document.getElementById('themeBtn');
+        function applyTheme(t) {
+            document.documentElement.dataset.theme = t;
+            themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+            themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        applyTheme(document.documentElement.dataset.theme);
+        themeBtn.addEventListener('click', () => {
+            const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(t);
+            try { localStorage.setItem('theme', t) } catch (e) { }
+        });
+        pal.addEventListener('click', e => { if (e.target === pal) closePal() });
+        palIn.addEventListener('input', () => drawPal(palIn.value));
+        palIn.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = palList.querySelector('a'); if (a) { a.click() } } });
+        addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPal() }
+            if (e.key === 'Escape') closePal();
+        });
+    </script>
 </body>
 
 </html>
