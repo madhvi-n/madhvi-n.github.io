@@ -5,7 +5,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Madhvi Nandanwar | Senior Backend Engineer &amp; Generative AI</title>
+    <meta name="description"
+        content="Senior Backend Engineer with 7+ years in Python, Django, FastAPI and cloud-native microservices. Leading an LLM-driven migration of 600+ legacy TIBCO services to Python.">
     <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://madhvi-n.github.io/">
+    <link rel="icon" type="image/png" href="images/avatar.png">
+    <link rel="apple-touch-icon" href="images/avatar.png">
+    <!-- Link previews (LinkedIn, Slack, WhatsApp, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://madhvi-n.github.io/">
+    <meta property="og:title" content="Madhvi Nandanwar | Senior Backend Engineer &amp; Generative AI">
+    <meta property="og:description"
+        content="I build backends that last and AI that ships. Python, Django, FastAPI, LLM workflows and RAG.">
+    <meta property="og:image" content="https://madhvi-n.github.io/images/avatar.png">
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
@@ -15,11 +28,21 @@
             var t; try { t = localStorage.getItem('theme') } catch (e) { }
             if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
             document.documentElement.dataset.theme = t;
-            // Active palette: one of violet, slate, teal, green, amber, mono, crimson, raspberry (all defined in the CSS)
-            var k = 'teal';
+            // Palettes defined in the CSS: [name, swatch, dark bg, light bg]. Visitors can switch; default is teal.
+            window.PALETTES = {
+                violet: ['Violet', '#8b5cf6', '#000000', '#faf9ff'],
+                slate: ['Slate & Blue', '#3b82f6', '#0b0d12', '#f8fafc'],
+                teal: ['Terminal Teal', '#14b8a6', '#0a0a0a', '#f7faf9'],
+                green: ['Forest Green', '#10b981', '#070a08', '#f7faf8'],
+                amber: ['Graphite & Amber', '#f59e0b', '#0c0b0a', '#fbfaf7'],
+                mono: ['Mono & Orange', '#f97316', '#0a0a0a', '#fafafa'],
+                crimson: ['Crimson Red', '#dc2626', '#0b0909', '#fbf8f8'],
+                raspberry: ['Raspberry', '#db2777', '#0b080a', '#fbf8f9']
+            };
+            var k; try { k = localStorage.getItem('palette') } catch (e) { }
+            if (!PALETTES[k]) k = 'teal';
             document.documentElement.dataset.palette = k;
-            window.paletteBg = {violet:['#000000','#faf9ff'],slate:['#0b0d12','#f8fafc'],teal:['#0a0a0a','#f7faf9'],green:['#070a08','#f7faf8'],amber:['#0c0b0a','#fbfaf7'],mono:['#0a0a0a','#fafafa'],crimson:['#0b0909','#fbf8f8'],raspberry:['#0b080a','#fbf8f9']}[k];
-            document.querySelector('meta[name="theme-color"]').content = paletteBg[t === 'dark' ? 0 : 1];
+            document.querySelector('meta[name="theme-color"]').content = PALETTES[k][t === 'dark' ? 2 : 3];
         })();
     </script>
     <style>
@@ -224,9 +247,18 @@
         }
 
         /* hero */
+        /* hero fills the first screen (minus the 61px header), so the next section starts below the fold */
         .hero {
-            padding: 88px 0 72px;
-            position: relative
+            padding: 64px 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: calc(100vh - 61px);
+            min-height: calc(100svh - 61px - env(safe-area-inset-top, 0px))
+        }
+
+        .hero>.wrap {
+            width: 100%
         }
 
         .hero::before {
@@ -341,7 +373,20 @@
             border: 1px solid var(--line);
             border-radius: 14px;
             box-shadow: 0 0 60px rgba(139, 92, 246, .18);
-            overflow: hidden
+            overflow: hidden;
+            /* fixed height: code and prompt output scroll inside .term-body */
+            display: flex;
+            flex-direction: column;
+            height: 464px
+        }
+
+        .term-body {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: var(--line) transparent
         }
 
         .term-bar {
@@ -376,7 +421,6 @@
             font-family: var(--mono);
             font-size: 13.5px;
             line-height: 1.75;
-            min-height: 290px;
             white-space: pre-wrap;
             overflow-x: auto
         }
@@ -1009,17 +1053,249 @@
             padding: 16px
         }
 
-        .pal-box a {
+        .pal-box button {
             display: block;
+            width: 100%;
             padding: 12px 18px;
-            color: var(--muted)
+            border: 0;
+            background: none;
+            color: var(--muted);
+            font: inherit;
+            text-align: left;
+            cursor: pointer
         }
 
-        .pal-box a:hover,
-        .pal-box a:focus {
+        .pal-box button:hover,
+        .pal-box button:focus {
             background: var(--chip);
             color: var(--p2);
             outline: none
+        }
+
+        /* mobile menu */
+        .menu-btn {
+            display: none
+        }
+
+        @media(max-width:760px) {
+            .menu-btn {
+                display: inline-block
+            }
+
+            #palBtn {
+                display: none
+            }
+
+            nav ul.open {
+                display: flex;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                padding: 8px 16px 14px;
+                background: var(--bg);
+                border-bottom: 1px solid var(--line)
+            }
+
+            nav ul.open a {
+                display: block;
+                padding: 10px 8px;
+                font-size: 16px
+            }
+        }
+
+        /* palette picker */
+        .pick {
+            position: relative
+        }
+
+        .swatch {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--p);
+            vertical-align: -1px
+        }
+
+        .pick-list {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            width: 210px;
+            padding: 6px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+            z-index: 60
+        }
+
+        .pick-list.open {
+            display: block
+        }
+
+        .pick-list button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 7px 8px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: none;
+            color: var(--text);
+            font: inherit;
+            font-size: 14px;
+            text-align: left;
+            cursor: pointer
+        }
+
+        .pick-list button:hover {
+            background: var(--bg2)
+        }
+
+        .pick-list button[aria-pressed="true"] {
+            border-color: var(--p);
+            background: var(--chip)
+        }
+
+        .pick-list i {
+            flex: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%
+        }
+
+        /* project outcomes */
+        .impact {
+            justify-self: start;
+            margin: 8px 0 4px;
+            padding: 6px 12px;
+            border-left: 2px solid var(--p);
+            border-radius: 0 6px 6px 0;
+            background: var(--chip);
+            font-family: var(--mono);
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--p2)
+        }
+
+        .impact::before {
+            content: "→ "
+        }
+
+        /* interactive terminal */
+        .repl-out {
+            margin: 0;
+            padding: 0 18px 14px;
+            font-family: var(--mono);
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            color: var(--muted)
+        }
+
+        .repl-out:empty {
+            display: none
+        }
+
+        /* the prompt has its own caret: drop the fake one while typing or once there's output */
+        .term:focus-within .cursor,
+        .term-body:has(.repl-out:not(:empty)) .cursor {
+            display: none
+        }
+
+        .repl-out .cmd {
+            color: var(--p2)
+        }
+
+        .repl {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            padding: 10px 18px 14px;
+            border-top: 1px solid var(--line);
+            font-family: var(--mono);
+            font-size: 13.5px
+        }
+
+        .repl[hidden] {
+            display: none
+        }
+
+        .repl label {
+            color: var(--p2)
+        }
+
+        .repl input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            caret-color: var(--p2)
+        }
+
+        @media(max-width:760px) {
+            .repl input {
+                font-size: 16px
+            }
+        }
+
+        /* back to top */
+        .to-top {
+            position: fixed;
+            right: 20px;
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            z-index: 40;
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--p);
+            border-radius: 50%;
+            background: var(--p);
+            color: var(--on-p, #fff);
+            box-shadow: 0 0 24px var(--glow);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: opacity .25s, transform .25s, visibility .25s
+        }
+
+        .to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: none
+        }
+
+        .to-top:hover {
+            transform: translateY(-2px)
+        }
+
+        .to-top svg {
+            width: 20px;
+            height: 20px
+        }
+
+        /* content fades in on scroll, one item after another (classes added by JS, so no-JS still shows everything) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1)
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: none
         }
 
         /* one deliberate entrance: hero only */
@@ -1114,7 +1390,7 @@
         <div class="wrap">
             <nav aria-label="Main">
                 <a href="#top" class="logo">madhvi<b>.</b>py</a>
-                <ul>
+                <ul id="navList">
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#experience">Experience</a></li>
@@ -1122,9 +1398,16 @@
                     <li><a href="#contact">Contact</a></li>
                 </ul>
                 <div style="display:flex;gap:8px">
+                    <div class="pick">
+                        <button class="kbd" id="pickBtn" aria-label="Choose colour theme" aria-expanded="false"
+                            aria-controls="pickList" title="Colour theme"><span class="swatch"></span></button>
+                        <div class="pick-list" id="pickList" role="group" aria-label="Colour themes"></div>
+                    </div>
                     <button class="kbd" id="themeBtn" aria-label="Switch to light mode"
                         title="Toggle day / night mode">☀</button>
                     <button class="kbd" id="palBtn" aria-label="Open quick navigation">Ctrl K</button>
+                    <button class="kbd menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"
+                        aria-controls="navList">☰</button>
                 </div>
             </nav>
         </div>
@@ -1145,11 +1428,19 @@
                         <div class="btns">
                             <a class="btn pri" href="#projects">View projects</a>
                             <a class="btn" href="#contact">Get in touch</a>
+                            <a class="btn" href="resume.pdf" download>Résumé ↓</a>
                         </div>
                     </div>
-                    <div class="term" aria-label="Code sample">
+                    <div class="term" aria-label="Code sample with an interactive prompt">
                         <div class="term-bar"><i></i><i></i><i></i><span>madhvi.py</span></div>
-                        <pre id="code" aria-live="off"></pre>
+                        <div class="term-body" id="termBody">
+                            <pre id="code" aria-live="off"></pre>
+                            <div class="repl-out" id="replOut" aria-live="polite"></div>
+                        </div>
+                        <form class="repl" id="repl" hidden autocomplete="off">
+                            <label for="replIn">&gt;&gt;&gt;</label>
+                            <input id="replIn" placeholder="type help()" spellcheck="false" autocapitalize="off">
+                        </form>
                     </div>
                 </div>
             </div>
@@ -1205,17 +1496,19 @@
                 <h2>Projects</h2>
                 <p class="sub">Production work from my roles, plus projects I built to learn.</p>
                 <div class="filters" role="group" aria-label="Filter projects">
-                    <button class="on" data-f="all">All</button>
-                    <button data-f="backend">Backend</button>
-                    <button data-f="ai">AI</button>
+                    <button class="on" data-f="all" aria-pressed="true">All</button>
+                    <button data-f="backend" aria-pressed="false">Backend</button>
+                    <button data-f="ai" aria-pressed="false">AI</button>
                 </div>
                 <div class="proj-group">
                     <div class="group-label">Work projects</div>
+                    <!-- Outcome lines (.impact): swap in hard numbers when you have them, e.g. "payment failures ↓ 30%" -->
                     <div class="proj-list" id="projGrid">
                         <article class="proj" data-t="backend">
                             <div class="proj-head"><h3>Subscription Management System</h3><span class="metric">Miko.ai</span></div>
                             <p>Migrated and optimized the Django-based subscription flow, reducing payment failures.
                                 Designed API endpoints for subscriptions, renewals and cancellations.</p>
+                            <div class="impact">Fewer failed payments across subscriptions and renewals</div>
                             <div class="chips"><span class="chip">Django</span><span class="chip">PostgreSQL</span><span
                                     class="chip">REST API</span></div>
                         </article>
@@ -1223,6 +1516,7 @@
                             <div class="proj-head"><h3>Large-Scale System Migration</h3><span class="metric">Miko.ai</span></div>
                             <p>Led full migration from Django to Java Vert.x with minimal downtime. Rebuilt
                                 microservices architecture, improving scalability and cutting response time.</p>
+                            <div class="impact">Full platform move with minimal downtime and faster responses</div>
                             <div class="chips"><span class="chip">Java</span><span class="chip">Vert.x</span><span
                                     class="chip">Microservices</span></div>
                         </article>
@@ -1230,13 +1524,15 @@
                             <div class="proj-head"><h3>Task Automation System</h3><span class="metric">Miko.ai</span></div>
                             <p>Built automated task scheduling with Google Scheduler, Celery and Redis, optimizing cron
                                 jobs and background task management.</p>
+                            <div class="impact">Ad-hoc cron jobs replaced by managed, observable scheduling</div>
                             <div class="chips"><span class="chip">Celery</span><span class="chip">Redis</span><span
                                     class="chip">GCP Scheduler</span></div>
                         </article>
                         <article class="proj" data-t="backend">
-                            <div class="proj-head"><h3>Event Management Platform</h3><span class="metric">UNI.xyz · 10,000+ users</span></div>
-                            <p>Built a high-traffic platform supporting 10,000+ users with multiple API integrations for
-                                seamless event registrations.</p>
+                            <div class="proj-head"><h3>Event Management Platform</h3><span class="metric">UNI.xyz · 100,000+ users</span></div>
+                            <p>Built a high-traffic event platform serving 100,000+ architects and design professionals,
+                                with multiple API integrations for seamless event registrations.</p>
+                            <div class="impact">100,000+ architects and design professionals on the platform</div>
                             <div class="chips"><span class="chip">Django</span><span class="chip">REST API</span><span
                                     class="chip">PostgreSQL</span></div>
                         </article>
@@ -1303,10 +1599,11 @@
                         <h3>Senior Backend Engineer | AI Engineer</h3>
                         <div class="org">Genzeon</div>
                         <ul>
-                            <li>Leading backend architecture and taking ownership of the AI-driven code generation lifecycle for 
-                                migrating 600+ legacy TIBCO 5.x/6.x services to Python for URBN (Urban Outfitters). 
-                                Designing and refining LLM-powered generation workflows, prompt engineering strategies, and 
-                                RAG-based orchestration to ensure code accuracy, consistency, and minimal review overhead.</li>
+                            <li>Leading backend architecture for migrating 600+ legacy TIBCO 5.x/6.x services to Python
+                                for URBN (Urban Outfitters).</li>
+                            <li>Own the AI-driven code generation lifecycle: LLM-powered workflows, prompt engineering
+                                and RAG-based orchestration.</li>
+                            <li>Focused on code accuracy and consistency, keeping review overhead to a minimum.</li>
                         </ul>
                     </div>
                     <div class="tl-item">
@@ -1408,6 +1705,11 @@
                                 <path
                                     d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z" />
                             </svg>GitHub</a>
+                        <a class="btn" href="resume.pdf" download>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" />
+                            </svg>Résumé</a>
                     </div>
                 </div>
             </div>
@@ -1417,6 +1719,13 @@
     <footer>
         <div class="wrap">Madhvi Nandanwar · India</div>
     </footer>
+
+    <button class="to-top" id="toTop" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
 
     <div id="pal" role="dialog" aria-modal="true" aria-label="Quick navigation">
         <div class="pal-box">
@@ -1464,12 +1773,18 @@
             el.innerHTML = out + '<span class="cursor"></span>';
         }
         const total = lines.reduce((a, l) => a + plainLen(l) + 1, 0);
-        if (reduce) { render(total) } else { let n = 0; const t = setInterval(() => { n += 2; render(n); if (n >= total) clearInterval(t) }, 28) }
+        if (reduce) { render(total); showRepl() } else { let n = 0; const t = setInterval(() => { n += 2; render(n); if (n >= total) { clearInterval(t); showRepl() } }, 28) }
+
+        const EMAIL = 'madhvinandanwar@gmail.com';
+        const root = document.documentElement;
+        function go(id) { document.querySelector(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }) }
+        function downloadResume() { const a = document.createElement('a'); a.href = 'resume.pdf'; a.download = ''; a.click() }
 
         // Project filters
         document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
-            document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
+            document.querySelectorAll('.filters button').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false') });
             b.classList.add('on');
+            b.setAttribute('aria-pressed', 'true');
             const f = b.dataset.f;
             document.querySelectorAll('.proj-list .proj').forEach(p => {
                 p.style.display = (f === 'all' || p.dataset.t.split(' ').includes(f)) ? '' : 'none';
@@ -1486,35 +1801,186 @@
         }), { rootMargin: '-40% 0px -55% 0px' });
         document.querySelectorAll('section[id]').forEach(s => io.observe(s));
 
-        // Command palette
-        const pal = document.getElementById('pal'), palIn = document.getElementById('palIn'), palList = document.getElementById('palList');
-        const items = [['Skills', '#skills'], ['Projects', '#projects'], ['Experience', '#experience'], ['Certifications', '#certifications'], ['Contact', '#contact']];
-        function drawPal(q = '') { palList.innerHTML = ''; items.filter(i => i[0].toLowerCase().includes(q.toLowerCase())).forEach(i => { const a = document.createElement('a'); a.href = i[1]; a.textContent = i[0]; a.onclick = closePal; palList.appendChild(a) }) }
-        function openPal() { pal.classList.add('open'); palIn.value = ''; drawPal(); palIn.focus() }
-        function closePal() { pal.classList.remove('open') }
-        document.getElementById('palBtn').onclick = openPal;
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn'), navList = document.getElementById('navList');
+        function toggleMenu(open) {
+            navList.classList.toggle('open', open);
+            menuBtn.setAttribute('aria-expanded', open);
+            menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            menuBtn.textContent = open ? '✕' : '☰';
+        }
+        menuBtn.onclick = () => toggleMenu(!navList.classList.contains('open'));
+        navList.addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false) });
 
-        // Day / night mode
+        // Day / night mode and colour palette
         const themeBtn = document.getElementById('themeBtn');
+        function syncThemeColor() {
+            document.querySelector('meta[name="theme-color"]').content = PALETTES[root.dataset.palette][root.dataset.theme === 'dark' ? 2 : 3];
+        }
         function applyTheme(t) {
-            document.documentElement.dataset.theme = t;
-            document.querySelector('meta[name="theme-color"]').content = paletteBg[t === 'dark' ? 0 : 1];
+            root.dataset.theme = t;
+            syncThemeColor();
             themeBtn.textContent = t === 'dark' ? '☀' : '☾';
             themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
         }
-        applyTheme(document.documentElement.dataset.theme);
-        themeBtn.addEventListener('click', () => {
-            const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        function toggleTheme() {
+            const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
             applyTheme(t);
             try { localStorage.setItem('theme', t) } catch (e) { }
+        }
+        applyTheme(root.dataset.theme);
+        themeBtn.addEventListener('click', toggleTheme);
+
+        const pickBtn = document.getElementById('pickBtn'), pickList = document.getElementById('pickList');
+        function markPalette() { pickList.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === root.dataset.palette)) }
+        function setPalette(k) {
+            root.dataset.palette = k;
+            try { localStorage.setItem('palette', k) } catch (e) { }
+            markPalette();
+            syncThemeColor();
+        }
+        function togglePick(open) { pickList.classList.toggle('open', open); pickBtn.setAttribute('aria-expanded', open) }
+        Object.entries(PALETTES).forEach(([k, [name, swatch]]) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.k = k;
+            b.innerHTML = `<i style="background:${swatch}"></i>`;
+            b.append(name);
+            b.onclick = () => { setPalette(k); togglePick(false); pickBtn.focus() };
+            pickList.appendChild(b);
         });
+        markPalette();
+        pickBtn.onclick = () => togglePick(!pickList.classList.contains('open'));
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.pick')) togglePick(false);
+            if (!e.target.closest('nav')) toggleMenu(false);
+        });
+
+        // Interactive prompt under the code sample
+        const repl = document.getElementById('repl'), replIn = document.getElementById('replIn'), replOut = document.getElementById('replOut');
+        const termBody = document.getElementById('termBody');
+        function showRepl() { repl.hidden = false }
+        function say(cmd, text) {
+            const c = document.createElement('div'), o = document.createElement('div');
+            c.className = 'cmd';
+            c.textContent = '>>> ' + cmd;
+            o.textContent = text;
+            replOut.append(c, o);
+            termBody.scrollTop = termBody.scrollHeight;
+        }
+        const commands = {
+            help: () => 'Try: about() skills() projects() experience() contact() resume() themes() theme("crimson") clear()',
+            about: () => 'Senior Backend Engineer, 7+ years. Python, Django, FastAPI, LLM workflows and RAG.',
+            skills: () => { go('#skills'); return 'Python · Java · Django · FastAPI · Vert.x · PostgreSQL · Redis · GCP · RAG · Claude' },
+            projects: () => { go('#projects'); return 'Scrolling to projects…' },
+            experience: () => { go('#experience'); return 'Genzeon → Miko.ai → Freelance → UNI.xyz' },
+            contact: () => { go('#contact'); return EMAIL },
+            resume: () => { downloadResume(); return 'Downloading résumé…' },
+            themes: () => Object.keys(PALETTES).join(', '),
+            theme: k => PALETTES[k] ? (setPalette(k), 'Theme set to ' + PALETTES[k][0]) : 'Pick one of: ' + Object.keys(PALETTES).join(', '),
+            clear: () => { replOut.textContent = ''; return null }
+        };
+        repl.addEventListener('submit', e => {
+            e.preventDefault();
+            const raw = replIn.value.trim();
+            replIn.value = '';
+            if (!raw) return;
+            // accepts help, help(), theme("teal"), theme teal
+            const m = raw.match(/^(\w+)(?:\s*\(\s*["']?([\w-]*)["']?\s*\)|\s+["']?([\w-]+)["']?)?$/);
+            const fn = m && commands[m[1].toLowerCase()];
+            const out = fn ? fn((m[2] || m[3] || '').toLowerCase()) : `NameError: name '${raw}' is not defined. Try help()`;
+            if (out !== null) say(raw, out);
+        });
+
+        // Command palette
+        const pal = document.getElementById('pal'), palIn = document.getElementById('palIn'), palList = document.getElementById('palList');
+        const palBtn = document.getElementById('palBtn');
+        palBtn.textContent = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘ K' : 'Ctrl K';
+        const items = [
+            ['Skills', () => go('#skills')],
+            ['Projects', () => go('#projects')],
+            ['Experience', () => go('#experience')],
+            ['Certifications', () => go('#certifications')],
+            ['Contact', () => go('#contact')],
+            ['Download résumé', downloadResume],
+            ['Copy email address', b => {
+                navigator.clipboard.writeText(EMAIL)
+                    .then(() => { b.textContent = 'Copied ✓'; setTimeout(closePal, 700) })
+                    .catch(() => { location.href = 'mailto:' + EMAIL; closePal() });
+                return true;
+            }],
+            ['Send an email', () => { location.href = 'mailto:' + EMAIL }],
+            ['Toggle light / dark mode', toggleTheme],
+            ...Object.entries(PALETTES).map(([k, [name]]) => ['Theme: ' + name, () => setPalette(k)])
+        ];
+        let palReturn = null;
+        function drawPal(q = '') {
+            palList.innerHTML = '';
+            items.filter(i => i[0].toLowerCase().includes(q.toLowerCase())).forEach(([label, run]) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = label;
+                b.onclick = () => { if (!run(b)) closePal() };
+                palList.appendChild(b);
+            });
+        }
+        function openPal() { palReturn = document.activeElement; pal.classList.add('open'); palIn.value = ''; drawPal(); palIn.focus() }
+        function closePal() {
+            if (!pal.classList.contains('open')) return;
+            pal.classList.remove('open');
+            if (palReturn) palReturn.focus({ preventScroll: true });
+        }
+        palBtn.onclick = openPal;
         pal.addEventListener('click', e => { if (e.target === pal) closePal() });
         palIn.addEventListener('input', () => drawPal(palIn.value));
-        palIn.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = palList.querySelector('a'); if (a) { a.click() } } });
+        pal.addEventListener('keydown', e => {
+            const focusables = [palIn, ...palList.querySelectorAll('button')];
+            const i = focusables.indexOf(document.activeElement);
+            if (e.key === 'Enter' && e.target === palIn) { const b = palList.querySelector('button'); if (b) b.click() }
+            else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                focusables[(i + (e.key === 'ArrowDown' ? 1 : -1) + focusables.length) % focusables.length].focus();
+            } else if (e.key === 'Tab') { // keep focus inside the dialog
+                e.preventDefault();
+                focusables[(i + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length].focus();
+            }
+        });
         addEventListener('keydown', e => {
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPal() }
-            if (e.key === 'Escape') closePal();
+            if (e.key === 'Escape') {
+                closePal();
+                if (pickList.classList.contains('open')) { togglePick(false); pickBtn.focus() }
+                if (navList.classList.contains('open')) { toggleMenu(false); menuBtn.focus() }
+            }
         });
+
+        // Back-to-top button: shows after scrolling down about one screen
+        const toTop = document.getElementById('toTop');
+        function syncToTop() { toTop.classList.toggle('show', scrollY > innerHeight * .8) }
+        addEventListener('scroll', syncToTop, { passive: true });
+        syncToTop();
+        toTop.onclick = () => {
+            scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+            document.querySelector('.logo').focus({ preventScroll: true });
+        };
+
+        // Content fades in as it scrolls into view: items arriving together are staggered, heading first
+        if (!reduce) {
+            const STEP = 70, MAX_STEPS = 6; // 70ms apart, never more than 420ms of waiting
+            const rv = new IntersectionObserver(es => {
+                es.filter(en => en.isIntersecting).forEach((en, i) => {
+                    const el = en.target, delay = Math.min(i, MAX_STEPS) * STEP;
+                    rv.unobserve(el);
+                    el.style.transitionDelay = delay + 'ms';
+                    el.classList.add('in');
+                    // afterwards, drop the classes so the cards' own hover transitions work again
+                    setTimeout(() => { el.classList.remove('reveal', 'in'); el.style.transitionDelay = '' }, delay + 750);
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            document.querySelectorAll('main section:not(.hero) > .wrap').forEach(w =>
+                w.querySelectorAll(':scope > h2, :scope > .sub, .filters, .group-label, .skill, .proj, .tl-item, .cert, .contact')
+                    .forEach(el => { el.classList.add('reveal'); rv.observe(el) }));
+        }
     </script>
 </body>
 
