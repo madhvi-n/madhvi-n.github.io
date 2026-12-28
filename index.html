@@ -5,15 +5,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Madhvi Nandanwar | Senior Backend Engineer &amp; Generative AI</title>
+    <meta name="theme-color" content="#000000">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
         rel="stylesheet">
     <script>
         (function () {
             var t; try { t = localStorage.getItem('theme') } catch (e) { }
             if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
             document.documentElement.dataset.theme = t;
+            document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#000000' : '#faf9ff';
         })();
     </script>
     <style>
@@ -35,8 +37,9 @@
             --overlay: rgba(0, 0, 0, .7);
             --metric: #d8b4fe;
             --proj-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 32px rgba(139, 92, 246, .28);
-            --sans: "Space Grotesk", system-ui, sans-serif;
-            --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            --display: "Geist", system-ui, sans-serif;
+            --sans: "Geist", system-ui, sans-serif;
+            --mono: "Geist Mono", ui-monospace, Menlo, monospace;
             box-sizing: border-box;
             padding-top: env(safe-area-inset-top, 0px);
             padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -132,10 +135,16 @@
             padding: 96px 0
         }
 
+        h1,
+        h2 {
+            font-family: var(--display);
+            font-weight: 700
+        }
+
         h2 {
             font-size: clamp(28px, 4vw, 40px);
             margin: 0 0 8px;
-            letter-spacing: -.02em
+            letter-spacing: -.03em
         }
 
         .sub {
@@ -262,10 +271,22 @@
         }
 
         h1 {
-            font-size: clamp(40px, 7vw, 72px);
-            line-height: 1.02;
+            font-size: clamp(38px, 5.6vw, 60px);
+            font-family: "Space Grotesk", var(--sans);
+            line-height: 1.04;
             letter-spacing: -.035em;
+            font-weight: 700;
             margin: 22px 0 18px
+        }
+
+        h1 small {
+            display: block;
+            font-size: .42em;
+            font-weight: 500;
+            font-family: var(--sans);
+            letter-spacing: -.01em;
+            color: var(--muted);
+            margin-bottom: 12px
         }
 
         h1 span {
@@ -437,22 +458,93 @@
         }
 
         /* skills */
-        .skill-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 28px
-        }
-
-        .skill {
+        .skills {
             background: var(--card);
             border: 1px solid var(--line);
             border-radius: 14px;
-            padding: 32px
+            overflow: hidden
+        }
+
+        .skill {
+            position: relative;
+            display: grid;
+            grid-template-columns: 40px 250px 1fr;
+            gap: 8px 16px;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--line);
+            transition: background-color .2s
+        }
+
+        .skill:last-child {
+            border-bottom: 0
+        }
+
+        .skill::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--p);
+            box-shadow: 0 0 12px var(--glow);
+            opacity: 0;
+            transition: opacity .2s
+        }
+
+        .skill:hover {
+            background: var(--bg2)
+        }
+
+        .skill:hover::before {
+            opacity: 1
+        }
+
+        .skill-no {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--muted)
         }
 
         .skill h3 {
-            margin: 0 0 22px;
-            font-size: 18px
+            margin: 0;
+            font-size: 16.5px
+        }
+
+        .focus {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            font-weight: 400;
+            color: var(--muted)
+        }
+
+        .focus .dot {
+            width: 6px;
+            height: 6px
+        }
+
+        .skill .chip {
+            transition: border-color .2s
+        }
+
+        .skill:hover .chip {
+            border-color: var(--p)
+        }
+
+        @media(max-width:700px) {
+            .skill {
+                grid-template-columns: 28px 1fr;
+                padding: 18px
+            }
+
+            .skill .chips {
+                grid-column: 2
+            }
         }
 
         .chips {
@@ -469,14 +561,6 @@
             background: var(--chip);
             border: 1px solid var(--line);
             color: var(--p2)
-        }
-
-        .skill .chips {
-            gap: 12px
-        }
-
-        .skill .chip {
-            padding: 7px 14px
         }
 
         /* projects */
@@ -515,55 +599,166 @@
             margin-top: 40px
         }
 
-        .proj-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
-            gap: 20px
-        }
-
-        .proj {
+        .proj-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
             background: var(--card);
             border: 1px solid var(--line);
             border-radius: 14px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            transition: border-color .2s, box-shadow .2s
+            overflow: hidden
+        }
+
+        .proj {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 4px 24px;
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--line);
+            transition: background-color .2s
+        }
+
+        .proj:last-child {
+            border-bottom: 0
+        }
+
+        .proj::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--p);
+            box-shadow: 0 0 12px var(--glow);
+            opacity: 0;
+            transition: opacity .2s
         }
 
         .proj:hover {
-            border-color: var(--p);
-            box-shadow: var(--proj-shadow)
+            background: var(--bg2)
+        }
+
+        .proj > :not(.links) {
+            grid-column: 1
+        }
+
+        .proj:hover::before {
+            opacity: 1
+        }
+
+        .proj-head {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap
         }
 
         .proj h3 {
             margin: 0;
-            font-size: 20px
+            font-size: 17px
         }
 
         .proj p {
             margin: 0;
             color: var(--muted);
-            font-size: 15px
+            font-size: 14.5px
+        }
+
+        .proj .chips {
+            gap: 6px;
+            margin-top: 6px
+        }
+
+        .proj .chip {
+            font-size: 11.5px;
+            padding: 2px 8px
         }
 
         .metric {
             font-family: var(--mono);
-            font-size: 13px;
+            font-size: 12px;
             color: var(--metric)
         }
 
         .links {
-            margin-top: auto;
+            grid-column: 2;
+            grid-row: 1 / span 3;
+            align-self: center;
             display: flex;
             gap: 16px;
             font-size: 14px;
-            color: var(--p2)
+            color: var(--p2);
+            white-space: nowrap
         }
 
         .links a:hover {
             text-decoration: underline
+        }
+
+        @media(max-width:600px) {
+            .proj {
+                grid-template-columns: 1fr
+            }
+
+            .links {
+                grid-column: 1;
+                grid-row: auto;
+                margin-top: 6px
+            }
+        }
+
+        /* certifications */
+        .certs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            gap: 14px
+        }
+
+        .cert {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 18px;
+            transition: border-color .2s, box-shadow .2s
+        }
+
+        a.cert:hover {
+            border-color: var(--p);
+            box-shadow: var(--proj-shadow)
+        }
+
+        .cert-icon {
+            flex: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: var(--chip);
+            border: 1px solid var(--line);
+            color: var(--p2);
+            font-family: var(--mono);
+            font-size: 11.5px;
+            font-weight: 500
+        }
+
+        .cert h3 {
+            margin: 0;
+            font-size: 15.5px;
+            line-height: 1.35
+        }
+
+        .cert small {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 12px
         }
 
         /* timeline */
@@ -733,59 +928,40 @@
             background: linear-gradient(160deg, var(--bg2), var(--contact-end));
             border: 1px solid var(--line);
             border-radius: 18px;
-            padding: 40px;
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 40px
+            padding: 48px 40px;
+            text-align: center
         }
 
-        @media(max-width:800px) {
+        .contact .sub {
+            margin: 0 auto 28px
+        }
+
+        .contact .btns {
+            justify-content: center;
+            margin-top: 0
+        }
+
+        .contact .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .contact .btn svg {
+            width: 18px;
+            height: 18px;
+            flex: none
+        }
+
+        @media(max-width:560px) {
             .contact {
-                grid-template-columns: 1fr;
-                padding: 26px
+                padding: 32px 20px
             }
-        }
 
-        form {
-            display: grid;
-            gap: 14px
-        }
-
-        label {
-            font-size: 14px;
-            color: var(--muted);
-            display: grid;
-            gap: 6px
-        }
-
-        input,
-        textarea {
-            background: var(--field);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 12px 14px;
-            color: var(--text);
-            font: inherit
-        }
-
-        input:focus,
-        textarea:focus {
-            outline: none;
-            border-color: var(--p)
-        }
-
-        .socials {
-            display: grid;
-            gap: 10px;
-            margin-top: 22px
-        }
-
-        .socials a {
-            color: var(--p2)
-        }
-
-        .socials a:hover {
-            text-decoration: underline
+            .contact .btn {
+                flex: 1 1 100%;
+                justify-content: center
+            }
         }
 
         footer {
@@ -879,7 +1055,7 @@
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#experience">Experience</a></li>
-                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#certifications">Certifications</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
                 <div style="display:flex;gap:8px">
@@ -897,20 +1073,19 @@
                 <div class="hero-grid">
                     <div>
                         <span class="status"><span class="dot"></span>Open to opportunities</span>
-                        <h1>Hi, I’m Madhvi. I build <span>robust backend systems</span> and shape <span>AI-powered
-                                solutions.</span>
-                        </h1>
+                        <h1><small>Hi, I’m Madhvi.</small>I build backends that last and <span>AI that
+                                ships.</span></h1>
                         <p class="lead">Backend Engineer and Python Developer with 7+ years building secure,
                             production-grade systems in Python, Django, FastAPI and cloud-native microservices. I’ve led
-                            large-scale migrations, including a full Django → Java Vert.x transition, and care about
-                            system design, clean APIs and code that’s built to last.</p>
+                            large-scale migrations, from Django → Java Vert.x to an LLM-driven move of legacy TIBCO
+                            services to Python, and I care about system design and clean APIs.</p>
                         <div class="btns">
                             <a class="btn pri" href="#projects">View projects</a>
                             <a class="btn" href="#contact">Get in touch</a>
                         </div>
                     </div>
                     <div class="term" aria-label="Code sample">
-                        <div class="term-bar"><i></i><i></i><i></i><span>agent.py</span></div>
+                        <div class="term-bar"><i></i><i></i><i></i><span>madhvi.py</span></div>
                         <pre id="code" aria-live="off"></pre>
                     </div>
                 </div>
@@ -921,20 +1096,23 @@
             <div class="wrap">
                 <h2>Skills</h2>
                 <p class="sub">The tools I reach for to build secure, high-performance backends.</p>
-                <div class="skill-grid">
+                <div class="skills">
                     <div class="skill">
+                        <span class="skill-no">01</span>
                         <h3>Languages &amp; Frameworks</h3>
                         <div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span
                                 class="chip">Django</span><span class="chip">FastAPI</span><span
                                 class="chip">Vert.x</span><span class="chip">DRF</span></div>
                     </div>
                     <div class="skill">
-                        <h3>AI &amp; Generative AI</h3>
+                        <span class="skill-no">02</span>
+                        <h3>AI &amp; Generative AI<br><span class="focus"><span class="dot"></span>current focus</span></h3>
                         <div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">AI
                                 Workflows</span><span class="chip">Gemini</span><span class="chip">Claude</span><span
                                 class="chip">Generative AI</span><span class="chip">LLM Integration</span></div>
                     </div>
                     <div class="skill">
+                        <span class="skill-no">03</span>
                         <h3>Databases &amp; Queues</h3>
                         <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span
                                 class="chip">Redis</span><span class="chip">Chroma</span><span
@@ -942,12 +1120,14 @@
                                 class="chip">RabbitMQ</span></div>
                     </div>
                     <div class="skill">
+                        <span class="skill-no">04</span>
                         <h3>Cloud &amp; DevOps</h3>
                         <div class="chips"><span class="chip">GCP</span><span class="chip">Docker</span><span
                                 class="chip">CloudRun</span><span class="chip">PubSub</span><span
                                 class="chip">CI/CD</span><span class="chip">Linux</span></div>
                     </div>
                     <div class="skill">
+                        <span class="skill-no">05</span>
                         <h3>Architecture &amp; Security</h3>
                         <div class="chips"><span class="chip">Microservices</span><span class="chip">REST</span><span
                                 class="chip">OAuth</span><span class="chip">JWT</span><span class="chip">RBAC</span>
@@ -968,50 +1148,42 @@
                 </div>
                 <div class="proj-group">
                     <div class="group-label">Work projects</div>
-                    <div class="proj-grid" id="projGrid">
+                    <div class="proj-list" id="projGrid">
                         <article class="proj" data-t="backend">
-                            <h3>Subscription Management System</h3>
+                            <div class="proj-head"><h3>Subscription Management System</h3><span class="metric">Miko.ai</span></div>
                             <p>Migrated and optimized the Django-based subscription flow, reducing payment failures.
                                 Designed API endpoints for subscriptions, renewals and cancellations.</p>
-                            <div class="metric">Miko.ai</div>
                             <div class="chips"><span class="chip">Django</span><span class="chip">PostgreSQL</span><span
                                     class="chip">REST API</span></div>
-
                         </article>
                         <article class="proj" data-t="backend">
-                            <h3>Large-Scale System Migration</h3>
+                            <div class="proj-head"><h3>Large-Scale System Migration</h3><span class="metric">Miko.ai</span></div>
                             <p>Led full migration from Django to Java Vert.x with minimal downtime. Rebuilt
                                 microservices architecture, improving scalability and cutting response time.</p>
-                            <div class="metric">Miko.ai</div>
                             <div class="chips"><span class="chip">Java</span><span class="chip">Vert.x</span><span
                                     class="chip">Microservices</span></div>
-
                         </article>
                         <article class="proj" data-t="backend">
-                            <h3>Task Automation System</h3>
+                            <div class="proj-head"><h3>Task Automation System</h3><span class="metric">Miko.ai</span></div>
                             <p>Built automated task scheduling with Google Scheduler, Celery and Redis, optimizing cron
                                 jobs and background task management.</p>
-                            <div class="metric">Miko.ai</div>
                             <div class="chips"><span class="chip">Celery</span><span class="chip">Redis</span><span
                                     class="chip">GCP Scheduler</span></div>
-
                         </article>
                         <article class="proj" data-t="backend">
-                            <h3>Event Management Platform</h3>
+                            <div class="proj-head"><h3>Event Management Platform</h3><span class="metric">UNI.xyz · 10,000+ users</span></div>
                             <p>Built a high-traffic platform supporting 10,000+ users with multiple API integrations for
                                 seamless event registrations.</p>
-                            <div class="metric">UNI.xyz · 10,000+ users</div>
                             <div class="chips"><span class="chip">Django</span><span class="chip">REST API</span><span
                                     class="chip">PostgreSQL</span></div>
-
                         </article>
                     </div>
                 </div>
                 <div class="proj-group">
                     <div class="group-label">Learning projects</div>
-                    <div class="proj-grid">
+                    <div class="proj-list">
                         <article class="proj" data-t="ai learning">
-                            <h3>Retriv</h3>
+                            <div class="proj-head"><h3>Retriv</h3></div>
                             <p>A knowledge retrieval system that combines BM25 keyword search, vector retrieval, 
                                 reranking, and RAG to deliver context-aware answers</p>
                             <div class="chips"><span class="chip">RAG</span><span class="chip">FastAPI</span><span class="chip">React</span><span
@@ -1020,7 +1192,7 @@
                                     target="_blank" rel="noopener">GitHub ↗</a></div>
                         </article>
                         <article class="proj" data-t="ai learning">
-                            <h3>AI Roadmap Generator</h3>
+                            <div class="proj-head"><h3>AI Roadmap Generator</h3></div>
                             <p>AI-powered learning path generator using OpenAI/Mistral. Supports Google OAuth and GitHub
                                 export.</p>
                             <div class="chips"><span class="chip">FastAPI</span><span class="chip">React</span><span
@@ -1029,7 +1201,7 @@
                                     target="_blank" rel="noopener">GitHub ↗</a></div>
                         </article>
                         <article class="proj" data-t="backend learning">
-                            <h3>SnapLink</h3>
+                            <div class="proj-head"><h3>SnapLink</h3></div>
                             <p>URL shortener with link tracking, built with a Django backend, Redis and a React
                                 frontend.</p>
                             <div class="chips"><span class="chip">Django</span><span class="chip">Redis</span><span
@@ -1038,7 +1210,7 @@
                                     rel="noopener">Demo ↗</a></div>
                         </article>
                         <article class="proj" data-t="backend learning">
-                            <h3>Django Reddit</h3>
+                            <div class="proj-head"><h3>Django Reddit</h3></div>
                             <p>Feature-rich Reddit clone with Django backend and Angular frontend.</p>
                             <div class="chips"><span class="chip">Django</span><span class="chip">Angular</span><span
                                     class="chip">DRF</span></div>
@@ -1046,7 +1218,7 @@
                                     rel="noopener">GitHub ↗</a></div>
                         </article>
                         <article class="proj" data-t="backend learning">
-                            <h3>Postify</h3>
+                            <div class="proj-head"><h3>Postify</h3></div>
                             <p>Blogging app powered by Django with GraphQL for content management.</p>
                             <div class="chips"><span class="chip">Django</span><span class="chip">PostgreSQL</span><span
                                     class="chip">GraphQL</span></div>
@@ -1107,6 +1279,39 @@
             </div>
         </section>
 
+        <section id="certifications">
+            <div class="wrap">
+                <h2>Certifications</h2>
+                <p class="sub">Credentials I’ve picked up along the way.</p>
+                <div class="certs">
+                    <a class="cert" href="https://www.coursera.org/account/accomplishments/professional-cert/48KSG5IF0F2W" target="_blank" rel="noopener">
+                        <span class="cert-icon" aria-hidden="true">AWS</span>
+                        <div>
+                            <h3>AWS Cloud Support Associate</h3>
+                            <small>AWS via Coursera</small>
+                            <small>Professional Certificate · 2025</small>
+                        </div>
+                    </a>
+                    <a class="cert" href="https://www.coursera.org/account/accomplishments/verify/3Y3X3DBPZ18V" target="_blank" rel="noopener">
+                        <span class="cert-icon" aria-hidden="true">AWS</span>
+                        <div>
+                            <h3>Containerized Applications on AWS</h3>
+                            <small>AWS via Coursera</small>
+                            <small>Course · 2025</small>
+                        </div>
+                    </a>
+                    <a class="cert" href="https://www.coursera.org/account/accomplishments/specialization/6Y1XZHI4Z5K7" target="_blank" rel="noopener">
+                        <span class="cert-icon" aria-hidden="true">IBM</span>
+                        <div>
+                            <h3>Vector Database Fundamentals</h3>
+                            <small>IBM via Coursera</small>
+                            <small>Specialization · 2025</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!--<section id="blog">
             <div class="wrap">
                 <h2>Blog</h2>
@@ -1118,30 +1323,32 @@
             </div>
         </section>-->
 
-        <!--<section id="contact">
+        <section id="contact">
             <div class="wrap">
                 <div class="contact">
-                    <div>
-                        <h2>Let’s build something</h2>
-                        <p class="sub" style="margin-bottom:0">Hiring, freelancing or just curious about a project? Send
-                            a note
-                            and I’ll get back to you.</p>
-                        <div class="socials">
-                            <a href="mailto:madhvinandanwar@gmail.com">madhvinandanwar@gmail.com</a>
-                            <a href="https://github.com/madhvi-n" target="_blank" rel="noopener">GitHub</a>
-                            <a href="https://linkedin.com/in/madhvi-nandanwar" target="_blank"
-                                rel="noopener">LinkedIn</a>
-                        </div>
+                    <h2>Let’s connect</h2>
+                    <p class="sub">Open to Software Engineer, GenAI Engineer and Backend Engineer roles.</p>
+                    <div class="btns">
+                        <a class="btn pri" href="mailto:madhvinandanwar@gmail.com">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <path d="m22 6-10 7L2 6" />
+                            </svg>Send an email</a>
+                        <a class="btn" href="https://linkedin.com/in/madhvi-nandanwar" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z" />
+                            </svg>LinkedIn</a>
+                        <a class="btn" href="https://github.com/madhvi-n" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z" />
+                            </svg>GitHub</a>
                     </div>
-                    <form id="form">
-                        <label>Name<input name="name" required autocomplete="name"></label>
-                        <label>Email<input name="email" type="email" required autocomplete="email"></label>
-                        <label>Message<textarea name="msg" rows="5" required></textarea></label>
-                        <button class="btn pri" type="submit">Send message</button>
-                    </form>
                 </div>
             </div>
-        </section>-->
+        </section>
     </main>
 
     <footer>
@@ -1158,18 +1365,19 @@
     <script>
         // Typing terminal
         const lines = [
-            '<span class="k">from</span> fastapi <span class="k">import</span> FastAPI',
-            '<span class="k">from</span> madhvi <span class="k">import</span> rag, cache',
+            '<span class="k">class</span> <span class="f">Madhvi</span>(<span class="n">Engineer</span>):',
+            '    role  = <span class="s">"Senior Backend · GenAI"</span>',
+            '    since = <span class="n">2018</span>',
+            '    stack = [<span class="s">"Python"</span>, <span class="s">"Django"</span>, <span class="s">"FastAPI"</span>]',
+            '    ai    = [<span class="s">"RAG"</span>, <span class="s">"LLM workflows"</span>, <span class="s">"Claude"</span>]',
+            '    now   = <span class="s">"TIBCO → Python, with LLMs"</span>',
             '',
-            'app = <span class="f">FastAPI</span>()',
+            '    <span class="k">def</span> <span class="f">ship</span>(self, idea):',
+            '        <span class="c"># design it right, then make it scale</span>',
+            '        api = self.<span class="f">design</span>(idea)',
+            '        <span class="k">return</span> self.<span class="f">scale</span>(api)',
             '',
-            '<span class="f">@app.post</span>(<span class="s">"/ask"</span>)',
-            '<span class="k">async def</span> <span class="f">ask</span>(q: <span class="n">str</span>):',
-            '    <span class="c"># cache first, then retrieve, then generate</span>',
-            '    hit = <span class="k">await</span> cache.<span class="f">get</span>(q)',
-            '    <span class="k">if</span> hit: <span class="k">return</span> hit',
-            '    docs = <span class="k">await</span> rag.<span class="f">retrieve</span>(q, k=<span class="n">8</span>)',
-            '    <span class="k">return</span> <span class="k">await</span> rag.<span class="f">answer</span>(q, docs)'
+            '<span class="f">Madhvi</span>().<span class="f">ship</span>(<span class="s">"your next project"</span>)'
         ];
         const el = document.getElementById('code');
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1200,21 +1408,13 @@
             document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
             b.classList.add('on');
             const f = b.dataset.f;
-            document.querySelectorAll('.proj-grid .proj').forEach(p => {
+            document.querySelectorAll('.proj-list .proj').forEach(p => {
                 p.style.display = (f === 'all' || p.dataset.t.split(' ').includes(f)) ? '' : 'none';
             });
             document.querySelectorAll('.proj-group').forEach(g => {
                 g.style.display = [...g.querySelectorAll('.proj')].some(p => p.style.display !== 'none') ? '' : 'none';
             });
         }));
-
-        // Contact: opens the visitor's email app (no server needed)
-        document.getElementById('form').addEventListener('submit', e => {
-            e.preventDefault();
-            const d = new FormData(e.target);
-            const body = encodeURIComponent(d.get('msg') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')');
-            location.href = 'mailto:madhvinandanwar@gmail.com?subject=' + encodeURIComponent('Portfolio enquiry from ' + d.get('name')) + '&body=' + body;
-        });
 
         // Active nav link
         const links = [...document.querySelectorAll('nav ul a')];
@@ -1225,7 +1425,7 @@
 
         // Command palette
         const pal = document.getElementById('pal'), palIn = document.getElementById('palIn'), palList = document.getElementById('palList');
-        const items = [['Skills', '#skills'], ['Projects', '#projects'], ['Experience', '#experience'], ['Blog', '#blog'], ['Contact', '#contact']];
+        const items = [['Skills', '#skills'], ['Projects', '#projects'], ['Experience', '#experience'], ['Certifications', '#certifications'], ['Contact', '#contact']];
         function drawPal(q = '') { palList.innerHTML = ''; items.filter(i => i[0].toLowerCase().includes(q.toLowerCase())).forEach(i => { const a = document.createElement('a'); a.href = i[1]; a.textContent = i[0]; a.onclick = closePal; palList.appendChild(a) }) }
         function openPal() { pal.classList.add('open'); palIn.value = ''; drawPal(); palIn.focus() }
         function closePal() { pal.classList.remove('open') }
@@ -1235,6 +1435,7 @@
         const themeBtn = document.getElementById('themeBtn');
         function applyTheme(t) {
             document.documentElement.dataset.theme = t;
+            document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#000000' : '#faf9ff';
             themeBtn.textContent = t === 'dark' ? '☀' : '☾';
             themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
         }
