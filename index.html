@@ -231,7 +231,7 @@
 
         .kbd {
             font-family: var(--mono);
-            font-size: 12px;
+            font-size: 14px;
             border: 1px solid var(--line);
             border-radius: 6px;
             padding: 4px 8px;
@@ -688,7 +688,7 @@
             background: var(--bg2)
         }
 
-        .proj > :not(.links) {
+        .proj> :not(.links) {
             grid-column: 1
         }
 
@@ -760,8 +760,14 @@
         /* certifications */
         .certs {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 14px
+        }
+
+        @media(max-width:700px) {
+            .certs {
+                grid-template-columns: 1fr
+            }
         }
 
         .cert {
@@ -1324,63 +1330,486 @@
         }
 
         /* weekly palettes: violet is the base above; the others override it */
-        .btn.pri,.filters button.on{color:var(--on-p,#fff)!important}
-        :root[data-palette="slate"]:not([data-theme="light"]){--bg:#0b0d12;--bg2:#10141c;--card:#131924;--line:#222b3a;--text:#e5e9f0;--muted:#8b95a7;--p:#3b82f6;--p2:#93c5fd;--glow:rgba(59,130,246,.30);--head:rgba(11,13,18,.8);--chip:#16203a;--field:#080a0f;--contact-end:#142038;--metric:#93c5fd;--on-p:#fff;--proj-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 32px rgba(59,130,246,.30)}
-        :root[data-palette="slate"][data-theme="light"]{--bg:#f8fafc;--bg2:#eef2f7;--card:#ffffff;--line:#d9e0ea;--text:#0f172a;--muted:#526077;--p:#2563eb;--p2:#1d4ed8;--glow:rgba(37,99,235,.16);--head:rgba(248,250,252,.85);--chip:#e8effc;--field:#ffffff;--contact-end:#dbe6fb;--metric:#1d4ed8;--on-p:#fff;--proj-shadow:0 14px 34px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06)}
-        :root[data-palette="slate"] .term{color:#e5e9f0;--line:#222b3a;--muted:#8b95a7;--p:#3b82f6;--p2:#93c5fd;background:#080a0f;box-shadow:0 0 60px rgba(59,130,246,.30)}
-        :root[data-palette="slate"] .k{color:#60a5fa}
-        :root[data-palette="slate"] .s{color:#86efac}
-        :root[data-palette="slate"] .f{color:#e0e7ff}
-        :root[data-palette="slate"] .n{color:#fbbf24}
-        :root[data-palette="slate"] .c{color:#5b6678}
-        :root[data-palette="teal"]:not([data-theme="light"]){--bg:#0a0a0a;--bg2:#0f1414;--card:#111818;--line:#1f2e2e;--text:#e6efee;--muted:#8aa09e;--p:#14b8a6;--p2:#5eead4;--glow:rgba(20,184,166,.28);--head:rgba(10,10,10,.8);--chip:#0f2120;--field:#060b0b;--contact-end:#0c2423;--metric:#5eead4;--on-p:#042f2e;--proj-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 32px rgba(20,184,166,.28)}
-        :root[data-palette="teal"][data-theme="light"]{--bg:#f7faf9;--bg2:#eaf3f2;--card:#ffffff;--line:#d2e3e1;--text:#0f1c1b;--muted:#4f6664;--p:#0d9488;--p2:#0f766e;--glow:rgba(13,148,136,.16);--head:rgba(247,250,249,.85);--chip:#e3f2f0;--field:#ffffff;--contact-end:#d5ecea;--metric:#0f766e;--on-p:#fff;--proj-shadow:0 14px 34px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06)}
-        :root[data-palette="teal"] .term{color:#e6efee;--line:#1f2e2e;--muted:#8aa09e;--p:#14b8a6;--p2:#5eead4;background:#050b0b;box-shadow:0 0 60px rgba(20,184,166,.28)}
-        :root[data-palette="teal"] .k{color:#2dd4bf}
-        :root[data-palette="teal"] .s{color:#fde68a}
-        :root[data-palette="teal"] .f{color:#ccfbf1}
-        :root[data-palette="teal"] .n{color:#67e8f9}
-        :root[data-palette="teal"] .c{color:#4b6360}
-        :root[data-palette="green"]:not([data-theme="light"]){--bg:#070a08;--bg2:#0d1210;--card:#101713;--line:#1e2b24;--text:#e5eee9;--muted:#8a9e93;--p:#10b981;--p2:#6ee7b7;--glow:rgba(16,185,129,.26);--head:rgba(7,10,8,.8);--chip:#0f2219;--field:#050806;--contact-end:#0e271c;--metric:#6ee7b7;--on-p:#04130c;--proj-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 32px rgba(16,185,129,.26)}
-        :root[data-palette="green"][data-theme="light"]{--bg:#f7faf8;--bg2:#ebf4ef;--card:#ffffff;--line:#d3e4da;--text:#0d1a13;--muted:#4d6457;--p:#059669;--p2:#047857;--glow:rgba(5,150,105,.16);--head:rgba(247,250,248,.85);--chip:#e2f3ea;--field:#ffffff;--contact-end:#d1ecdd;--metric:#047857;--on-p:#fff;--proj-shadow:0 14px 34px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06)}
-        :root[data-palette="green"] .term{color:#e5eee9;--line:#1e2b24;--muted:#8a9e93;--p:#10b981;--p2:#6ee7b7;background:#050806;box-shadow:0 0 60px rgba(16,185,129,.26)}
-        :root[data-palette="green"] .k{color:#34d399}
-        :root[data-palette="green"] .s{color:#fcd34d}
-        :root[data-palette="green"] .f{color:#d1fae5}
-        :root[data-palette="green"] .n{color:#7dd3fc}
-        :root[data-palette="green"] .c{color:#4d6457}
-        :root[data-palette="amber"]:not([data-theme="light"]){--bg:#0c0b0a;--bg2:#141210;--card:#181614;--line:#2c2823;--text:#ede9e3;--muted:#a19a8f;--p:#f59e0b;--p2:#fbbf24;--glow:rgba(245,158,11,.22);--head:rgba(12,11,10,.8);--chip:#241d12;--field:#090807;--contact-end:#2a2010;--metric:#fcd34d;--on-p:#1c1917;--proj-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 32px rgba(245,158,11,.22)}
-        :root[data-palette="amber"][data-theme="light"]{--bg:#fbfaf7;--bg2:#f3efe7;--card:#ffffff;--line:#e4ddd0;--text:#1c1917;--muted:#6b6359;--p:#d97706;--p2:#b45309;--glow:rgba(217,119,6,.16);--head:rgba(251,250,247,.85);--chip:#fbf0dc;--field:#ffffff;--contact-end:#f6e6c8;--metric:#b45309;--on-p:#1c1917;--proj-shadow:0 14px 34px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06)}
-        :root[data-palette="amber"] .term{color:#ede9e3;--line:#2c2823;--muted:#a19a8f;--p:#f59e0b;--p2:#fbbf24;background:#090807;box-shadow:0 0 60px rgba(245,158,11,.22)}
-        :root[data-palette="amber"] .k{color:#fbbf24}
-        :root[data-palette="amber"] .s{color:#a3e635}
-        :root[data-palette="amber"] .f{color:#fef3c7}
-        :root[data-palette="amber"] .n{color:#fb923c}
-        :root[data-palette="amber"] .c{color:#6b6359}
-        :root[data-palette="mono"]:not([data-theme="light"]){--bg:#0a0a0a;--bg2:#111111;--card:#141414;--line:#262626;--text:#ededed;--muted:#999999;--p:#f97316;--p2:#fdba74;--glow:rgba(249,115,22,.22);--head:rgba(10,10,10,.8);--chip:#1c1c1c;--field:#070707;--contact-end:#1f140b;--metric:#fdba74;--on-p:#111;--proj-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 32px rgba(249,115,22,.22)}
-        :root[data-palette="mono"][data-theme="light"]{--bg:#fafafa;--bg2:#f1f1f1;--card:#ffffff;--line:#e2e2e2;--text:#111111;--muted:#5c5c5c;--p:#ea580c;--p2:#c2410c;--glow:rgba(234,88,12,.14);--head:rgba(250,250,250,.85);--chip:#f4f4f4;--field:#ffffff;--contact-end:#fbe7d8;--metric:#c2410c;--on-p:#fff;--proj-shadow:0 14px 34px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06)}
-        :root[data-palette="mono"] .term{color:#ededed;--line:#262626;--muted:#999999;--p:#f97316;--p2:#fdba74;background:#070707;box-shadow:0 0 60px rgba(249,115,22,.22)}
-        :root[data-palette="mono"] .k{color:#fb923c}
-        :root[data-palette="mono"] .s{color:#a3e635}
-        :root[data-palette="mono"] .f{color:#f5f5f5}
-        :root[data-palette="mono"] .n{color:#7dd3fc}
-        :root[data-palette="mono"] .c{color:#666666}
-        :root[data-palette="crimson"]:not([data-theme="light"]){--bg:#0b0909;--bg2:#141010;--card:#181313;--line:#2e2222;--text:#eee7e7;--muted:#a39393;--p:#dc2626;--p2:#f87171;--glow:rgba(220,38,38,.26);--head:rgba(11,9,9,.8);--chip:#241414;--field:#080606;--contact-end:#2a1111;--metric:#fca5a5;--on-p:#fff;--proj-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 32px rgba(220,38,38,.26)}
-        :root[data-palette="crimson"][data-theme="light"]{--bg:#fbf8f8;--bg2:#f5eded;--card:#ffffff;--line:#e8d9d9;--text:#1c1111;--muted:#6b5757;--p:#b91c1c;--p2:#991b1b;--glow:rgba(185,28,28,.14);--head:rgba(251,248,248,.85);--chip:#fbe9e9;--field:#ffffff;--contact-end:#f7dada;--metric:#991b1b;--on-p:#fff;--proj-shadow:0 14px 34px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06)}
-        :root[data-palette="crimson"] .term{color:#eee7e7;--line:#2e2222;--muted:#a39393;--p:#dc2626;--p2:#f87171;background:#080606;box-shadow:0 0 60px rgba(220,38,38,.26)}
-        :root[data-palette="crimson"] .k{color:#f87171}
-        :root[data-palette="crimson"] .s{color:#fcd34d}
-        :root[data-palette="crimson"] .f{color:#fee2e2}
-        :root[data-palette="crimson"] .n{color:#fdba74}
-        :root[data-palette="crimson"] .c{color:#6b5a5a}
-        :root[data-palette="raspberry"]:not([data-theme="light"]){--bg:#0b080a;--bg2:#130e11;--card:#171115;--line:#2c2028;--text:#eee6ea;--muted:#a3929b;--p:#db2777;--p2:#f472b6;--glow:rgba(219,39,119,.26);--head:rgba(11,8,10,.8);--chip:#241520;--field:#080608;--contact-end:#2a1020;--metric:#f9a8d4;--on-p:#fff;--proj-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 32px rgba(219,39,119,.26)}
-        :root[data-palette="raspberry"][data-theme="light"]{--bg:#fbf8f9;--bg2:#f5edf1;--card:#ffffff;--line:#e8d8e0;--text:#1c1117;--muted:#6b5761;--p:#be185d;--p2:#9d174d;--glow:rgba(190,24,93,.14);--head:rgba(251,248,249,.85);--chip:#fbe7f0;--field:#ffffff;--contact-end:#f7d9e6;--metric:#9d174d;--on-p:#fff;--proj-shadow:0 14px 34px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06)}
-        :root[data-palette="raspberry"] .term{color:#eee6ea;--line:#2c2028;--muted:#a3929b;--p:#db2777;--p2:#f472b6;background:#080608;box-shadow:0 0 60px rgba(219,39,119,.26)}
-        :root[data-palette="raspberry"] .k{color:#f472b6}
-        :root[data-palette="raspberry"] .s{color:#a5f3fc}
-        :root[data-palette="raspberry"] .f{color:#fce7f3}
-        :root[data-palette="raspberry"] .n{color:#fcd34d}
-        :root[data-palette="raspberry"] .c{color:#6b5761}
+        .btn.pri,
+        .filters button.on {
+            color: var(--on-p, #fff) !important
+        }
+
+        :root[data-palette="slate"]:not([data-theme="light"]) {
+            --bg: #0b0d12;
+            --bg2: #10141c;
+            --card: #131924;
+            --line: #222b3a;
+            --text: #e5e9f0;
+            --muted: #8b95a7;
+            --p: #3b82f6;
+            --p2: #93c5fd;
+            --glow: rgba(59, 130, 246, .30);
+            --head: rgba(11, 13, 18, .8);
+            --chip: #16203a;
+            --field: #080a0f;
+            --contact-end: #142038;
+            --metric: #93c5fd;
+            --on-p: #fff;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 32px rgba(59, 130, 246, .30)
+        }
+
+        :root[data-palette="slate"][data-theme="light"] {
+            --bg: #f8fafc;
+            --bg2: #eef2f7;
+            --card: #ffffff;
+            --line: #d9e0ea;
+            --text: #0f172a;
+            --muted: #526077;
+            --p: #2563eb;
+            --p2: #1d4ed8;
+            --glow: rgba(37, 99, 235, .16);
+            --head: rgba(248, 250, 252, .85);
+            --chip: #e8effc;
+            --field: #ffffff;
+            --contact-end: #dbe6fb;
+            --metric: #1d4ed8;
+            --on-p: #fff;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .10), 0 4px 12px rgba(0, 0, 0, .06)
+        }
+
+        :root[data-palette="slate"] .term {
+            color: #e5e9f0;
+            --line: #222b3a;
+            --muted: #8b95a7;
+            --p: #3b82f6;
+            --p2: #93c5fd;
+            background: #080a0f;
+            box-shadow: 0 0 60px rgba(59, 130, 246, .30)
+        }
+
+        :root[data-palette="slate"] .k {
+            color: #60a5fa
+        }
+
+        :root[data-palette="slate"] .s {
+            color: #86efac
+        }
+
+        :root[data-palette="slate"] .f {
+            color: #e0e7ff
+        }
+
+        :root[data-palette="slate"] .n {
+            color: #fbbf24
+        }
+
+        :root[data-palette="slate"] .c {
+            color: #5b6678
+        }
+
+        :root[data-palette="teal"]:not([data-theme="light"]) {
+            --bg: #0a0a0a;
+            --bg2: #0f1414;
+            --card: #111818;
+            --line: #1f2e2e;
+            --text: #e6efee;
+            --muted: #8aa09e;
+            --p: #14b8a6;
+            --p2: #5eead4;
+            --glow: rgba(20, 184, 166, .28);
+            --head: rgba(10, 10, 10, .8);
+            --chip: #0f2120;
+            --field: #060b0b;
+            --contact-end: #0c2423;
+            --metric: #5eead4;
+            --on-p: #042f2e;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 32px rgba(20, 184, 166, .28)
+        }
+
+        :root[data-palette="teal"][data-theme="light"] {
+            --bg: #f7faf9;
+            --bg2: #eaf3f2;
+            --card: #ffffff;
+            --line: #d2e3e1;
+            --text: #0f1c1b;
+            --muted: #4f6664;
+            --p: #0d9488;
+            --p2: #0f766e;
+            --glow: rgba(13, 148, 136, .16);
+            --head: rgba(247, 250, 249, .85);
+            --chip: #e3f2f0;
+            --field: #ffffff;
+            --contact-end: #d5ecea;
+            --metric: #0f766e;
+            --on-p: #fff;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .10), 0 4px 12px rgba(0, 0, 0, .06)
+        }
+
+        :root[data-palette="teal"] .term {
+            color: #e6efee;
+            --line: #1f2e2e;
+            --muted: #8aa09e;
+            --p: #14b8a6;
+            --p2: #5eead4;
+            background: #050b0b;
+            box-shadow: 0 0 60px rgba(20, 184, 166, .28)
+        }
+
+        :root[data-palette="teal"] .k {
+            color: #2dd4bf
+        }
+
+        :root[data-palette="teal"] .s {
+            color: #fde68a
+        }
+
+        :root[data-palette="teal"] .f {
+            color: #ccfbf1
+        }
+
+        :root[data-palette="teal"] .n {
+            color: #67e8f9
+        }
+
+        :root[data-palette="teal"] .c {
+            color: #4b6360
+        }
+
+        :root[data-palette="green"]:not([data-theme="light"]) {
+            --bg: #070a08;
+            --bg2: #0d1210;
+            --card: #101713;
+            --line: #1e2b24;
+            --text: #e5eee9;
+            --muted: #8a9e93;
+            --p: #10b981;
+            --p2: #6ee7b7;
+            --glow: rgba(16, 185, 129, .26);
+            --head: rgba(7, 10, 8, .8);
+            --chip: #0f2219;
+            --field: #050806;
+            --contact-end: #0e271c;
+            --metric: #6ee7b7;
+            --on-p: #04130c;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 32px rgba(16, 185, 129, .26)
+        }
+
+        :root[data-palette="green"][data-theme="light"] {
+            --bg: #f7faf8;
+            --bg2: #ebf4ef;
+            --card: #ffffff;
+            --line: #d3e4da;
+            --text: #0d1a13;
+            --muted: #4d6457;
+            --p: #059669;
+            --p2: #047857;
+            --glow: rgba(5, 150, 105, .16);
+            --head: rgba(247, 250, 248, .85);
+            --chip: #e2f3ea;
+            --field: #ffffff;
+            --contact-end: #d1ecdd;
+            --metric: #047857;
+            --on-p: #fff;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .10), 0 4px 12px rgba(0, 0, 0, .06)
+        }
+
+        :root[data-palette="green"] .term {
+            color: #e5eee9;
+            --line: #1e2b24;
+            --muted: #8a9e93;
+            --p: #10b981;
+            --p2: #6ee7b7;
+            background: #050806;
+            box-shadow: 0 0 60px rgba(16, 185, 129, .26)
+        }
+
+        :root[data-palette="green"] .k {
+            color: #34d399
+        }
+
+        :root[data-palette="green"] .s {
+            color: #fcd34d
+        }
+
+        :root[data-palette="green"] .f {
+            color: #d1fae5
+        }
+
+        :root[data-palette="green"] .n {
+            color: #7dd3fc
+        }
+
+        :root[data-palette="green"] .c {
+            color: #4d6457
+        }
+
+        :root[data-palette="amber"]:not([data-theme="light"]) {
+            --bg: #0c0b0a;
+            --bg2: #141210;
+            --card: #181614;
+            --line: #2c2823;
+            --text: #ede9e3;
+            --muted: #a19a8f;
+            --p: #f59e0b;
+            --p2: #fbbf24;
+            --glow: rgba(245, 158, 11, .22);
+            --head: rgba(12, 11, 10, .8);
+            --chip: #241d12;
+            --field: #090807;
+            --contact-end: #2a2010;
+            --metric: #fcd34d;
+            --on-p: #1c1917;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 32px rgba(245, 158, 11, .22)
+        }
+
+        :root[data-palette="amber"][data-theme="light"] {
+            --bg: #fbfaf7;
+            --bg2: #f3efe7;
+            --card: #ffffff;
+            --line: #e4ddd0;
+            --text: #1c1917;
+            --muted: #6b6359;
+            --p: #d97706;
+            --p2: #b45309;
+            --glow: rgba(217, 119, 6, .16);
+            --head: rgba(251, 250, 247, .85);
+            --chip: #fbf0dc;
+            --field: #ffffff;
+            --contact-end: #f6e6c8;
+            --metric: #b45309;
+            --on-p: #1c1917;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .10), 0 4px 12px rgba(0, 0, 0, .06)
+        }
+
+        :root[data-palette="amber"] .term {
+            color: #ede9e3;
+            --line: #2c2823;
+            --muted: #a19a8f;
+            --p: #f59e0b;
+            --p2: #fbbf24;
+            background: #090807;
+            box-shadow: 0 0 60px rgba(245, 158, 11, .22)
+        }
+
+        :root[data-palette="amber"] .k {
+            color: #fbbf24
+        }
+
+        :root[data-palette="amber"] .s {
+            color: #a3e635
+        }
+
+        :root[data-palette="amber"] .f {
+            color: #fef3c7
+        }
+
+        :root[data-palette="amber"] .n {
+            color: #fb923c
+        }
+
+        :root[data-palette="amber"] .c {
+            color: #6b6359
+        }
+
+        :root[data-palette="mono"]:not([data-theme="light"]) {
+            --bg: #0a0a0a;
+            --bg2: #111111;
+            --card: #141414;
+            --line: #262626;
+            --text: #ededed;
+            --muted: #999999;
+            --p: #f97316;
+            --p2: #fdba74;
+            --glow: rgba(249, 115, 22, .22);
+            --head: rgba(10, 10, 10, .8);
+            --chip: #1c1c1c;
+            --field: #070707;
+            --contact-end: #1f140b;
+            --metric: #fdba74;
+            --on-p: #111;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 32px rgba(249, 115, 22, .22)
+        }
+
+        :root[data-palette="mono"][data-theme="light"] {
+            --bg: #fafafa;
+            --bg2: #f1f1f1;
+            --card: #ffffff;
+            --line: #e2e2e2;
+            --text: #111111;
+            --muted: #5c5c5c;
+            --p: #ea580c;
+            --p2: #c2410c;
+            --glow: rgba(234, 88, 12, .14);
+            --head: rgba(250, 250, 250, .85);
+            --chip: #f4f4f4;
+            --field: #ffffff;
+            --contact-end: #fbe7d8;
+            --metric: #c2410c;
+            --on-p: #fff;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .10), 0 4px 12px rgba(0, 0, 0, .06)
+        }
+
+        :root[data-palette="mono"] .term {
+            color: #ededed;
+            --line: #262626;
+            --muted: #999999;
+            --p: #f97316;
+            --p2: #fdba74;
+            background: #070707;
+            box-shadow: 0 0 60px rgba(249, 115, 22, .22)
+        }
+
+        :root[data-palette="mono"] .k {
+            color: #fb923c
+        }
+
+        :root[data-palette="mono"] .s {
+            color: #a3e635
+        }
+
+        :root[data-palette="mono"] .f {
+            color: #f5f5f5
+        }
+
+        :root[data-palette="mono"] .n {
+            color: #7dd3fc
+        }
+
+        :root[data-palette="mono"] .c {
+            color: #666666
+        }
+
+        :root[data-palette="crimson"]:not([data-theme="light"]) {
+            --bg: #0b0909;
+            --bg2: #141010;
+            --card: #181313;
+            --line: #2e2222;
+            --text: #eee7e7;
+            --muted: #a39393;
+            --p: #dc2626;
+            --p2: #f87171;
+            --glow: rgba(220, 38, 38, .26);
+            --head: rgba(11, 9, 9, .8);
+            --chip: #241414;
+            --field: #080606;
+            --contact-end: #2a1111;
+            --metric: #fca5a5;
+            --on-p: #fff;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 32px rgba(220, 38, 38, .26)
+        }
+
+        :root[data-palette="crimson"][data-theme="light"] {
+            --bg: #fbf8f8;
+            --bg2: #f5eded;
+            --card: #ffffff;
+            --line: #e8d9d9;
+            --text: #1c1111;
+            --muted: #6b5757;
+            --p: #b91c1c;
+            --p2: #991b1b;
+            --glow: rgba(185, 28, 28, .14);
+            --head: rgba(251, 248, 248, .85);
+            --chip: #fbe9e9;
+            --field: #ffffff;
+            --contact-end: #f7dada;
+            --metric: #991b1b;
+            --on-p: #fff;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .10), 0 4px 12px rgba(0, 0, 0, .06)
+        }
+
+        :root[data-palette="crimson"] .term {
+            color: #eee7e7;
+            --line: #2e2222;
+            --muted: #a39393;
+            --p: #dc2626;
+            --p2: #f87171;
+            background: #080606;
+            box-shadow: 0 0 60px rgba(220, 38, 38, .26)
+        }
+
+        :root[data-palette="crimson"] .k {
+            color: #f87171
+        }
+
+        :root[data-palette="crimson"] .s {
+            color: #fcd34d
+        }
+
+        :root[data-palette="crimson"] .f {
+            color: #fee2e2
+        }
+
+        :root[data-palette="crimson"] .n {
+            color: #fdba74
+        }
+
+        :root[data-palette="crimson"] .c {
+            color: #6b5a5a
+        }
+
+        :root[data-palette="raspberry"]:not([data-theme="light"]) {
+            --bg: #0b080a;
+            --bg2: #130e11;
+            --card: #171115;
+            --line: #2c2028;
+            --text: #eee6ea;
+            --muted: #a3929b;
+            --p: #db2777;
+            --p2: #f472b6;
+            --glow: rgba(219, 39, 119, .26);
+            --head: rgba(11, 8, 10, .8);
+            --chip: #241520;
+            --field: #080608;
+            --contact-end: #2a1020;
+            --metric: #f9a8d4;
+            --on-p: #fff;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 32px rgba(219, 39, 119, .26)
+        }
+
+        :root[data-palette="raspberry"][data-theme="light"] {
+            --bg: #fbf8f9;
+            --bg2: #f5edf1;
+            --card: #ffffff;
+            --line: #e8d8e0;
+            --text: #1c1117;
+            --muted: #6b5761;
+            --p: #be185d;
+            --p2: #9d174d;
+            --glow: rgba(190, 24, 93, .14);
+            --head: rgba(251, 248, 249, .85);
+            --chip: #fbe7f0;
+            --field: #ffffff;
+            --contact-end: #f7d9e6;
+            --metric: #9d174d;
+            --on-p: #fff;
+            --proj-shadow: 0 14px 34px rgba(0, 0, 0, .10), 0 4px 12px rgba(0, 0, 0, .06)
+        }
+
+        :root[data-palette="raspberry"] .term {
+            color: #eee6ea;
+            --line: #2c2028;
+            --muted: #a3929b;
+            --p: #db2777;
+            --p2: #f472b6;
+            background: #080608;
+            box-shadow: 0 0 60px rgba(219, 39, 119, .26)
+        }
+
+        :root[data-palette="raspberry"] .k {
+            color: #f472b6
+        }
+
+        :root[data-palette="raspberry"] .s {
+            color: #a5f3fc
+        }
+
+        :root[data-palette="raspberry"] .f {
+            color: #fce7f3
+        }
+
+        :root[data-palette="raspberry"] .n {
+            color: #fcd34d
+        }
+
+        :root[data-palette="raspberry"] .c {
+            color: #6b5761
+        }
     </style>
 </head>
 
@@ -1428,7 +1857,7 @@
                         <div class="btns">
                             <a class="btn pri" href="#projects">View projects</a>
                             <a class="btn" href="#contact">Get in touch</a>
-                            <a class="btn" href="resume.pdf" download>Résumé ↓</a>
+                            <a class="btn" href="resume.pdf" download>Resume ↓</a>
                         </div>
                     </div>
                     <div class="term" aria-label="Code sample with an interactive prompt">
@@ -1460,7 +1889,8 @@
                     </div>
                     <div class="skill">
                         <span class="skill-no">02</span>
-                        <h3>AI &amp; Generative AI<br><span class="focus"><span class="dot"></span>current focus</span></h3>
+                        <h3>AI &amp; Generative AI<br><span class="focus"><span class="dot"></span>current focus</span>
+                        </h3>
                         <div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">AI
                                 Workflows</span><span class="chip">Gemini</span><span class="chip">Claude</span><span
                                 class="chip">Generative AI</span><span class="chip">LLM Integration</span></div>
@@ -1505,7 +1935,9 @@
                     <!-- Outcome lines (.impact): swap in hard numbers when you have them, e.g. "payment failures ↓ 30%" -->
                     <div class="proj-list" id="projGrid">
                         <article class="proj" data-t="backend">
-                            <div class="proj-head"><h3>Subscription Management System</h3><span class="metric">Miko.ai</span></div>
+                            <div class="proj-head">
+                                <h3>Subscription Management System</h3><span class="metric">Miko.ai</span>
+                            </div>
                             <p>Migrated and optimized the Django-based subscription flow, reducing payment failures.
                                 Designed API endpoints for subscriptions, renewals and cancellations.</p>
                             <div class="impact">Fewer failed payments across subscriptions and renewals</div>
@@ -1513,7 +1945,9 @@
                                     class="chip">REST API</span></div>
                         </article>
                         <article class="proj" data-t="backend">
-                            <div class="proj-head"><h3>Large-Scale System Migration</h3><span class="metric">Miko.ai</span></div>
+                            <div class="proj-head">
+                                <h3>Large-Scale System Migration</h3><span class="metric">Miko.ai</span>
+                            </div>
                             <p>Led full migration from Django to Java Vert.x with minimal downtime. Rebuilt
                                 microservices architecture, improving scalability and cutting response time.</p>
                             <div class="impact">Full platform move with minimal downtime and faster responses</div>
@@ -1521,7 +1955,9 @@
                                     class="chip">Microservices</span></div>
                         </article>
                         <article class="proj" data-t="backend">
-                            <div class="proj-head"><h3>Task Automation System</h3><span class="metric">Miko.ai</span></div>
+                            <div class="proj-head">
+                                <h3>Task Automation System</h3><span class="metric">Miko.ai</span>
+                            </div>
                             <p>Built automated task scheduling with Google Scheduler, Celery and Redis, optimizing cron
                                 jobs and background task management.</p>
                             <div class="impact">Ad-hoc cron jobs replaced by managed, observable scheduling</div>
@@ -1529,7 +1965,9 @@
                                     class="chip">GCP Scheduler</span></div>
                         </article>
                         <article class="proj" data-t="backend">
-                            <div class="proj-head"><h3>Event Management Platform</h3><span class="metric">UNI.xyz · 100,000+ users</span></div>
+                            <div class="proj-head">
+                                <h3>Event Management Platform</h3><span class="metric">UNI.xyz · 100,000+ users</span>
+                            </div>
                             <p>Built a high-traffic event platform serving 100,000+ architects and design professionals,
                                 with multiple API integrations for seamless event registrations.</p>
                             <div class="impact">100,000+ architects and design professionals on the platform</div>
@@ -1542,16 +1980,31 @@
                     <div class="group-label">Learning projects</div>
                     <div class="proj-list">
                         <article class="proj" data-t="ai learning">
-                            <div class="proj-head"><h3>Retriv</h3></div>
-                            <p>A knowledge retrieval system that combines BM25 keyword search, vector retrieval, 
+                            <div class="proj-head">
+                                <h3>Quillcrew</h3>
+                            </div>
+                            <p>Multi-agent LinkedIn post generator: research, write, validate and LLM-judge.</p>
+                            <div class="chips"><span class="chip">LangGraph</span><span class="chip">Next.js</span><span
+                                    class="chip">Fastify</span><span class="chip">BullMQ</span></div>
+                            <div class="links"><a href="https://quillcrew.vercel.app/" target="_blank"
+                                    rel="noopener">Demo ↗</a></div>
+                        </article>
+                        <article class="proj" data-t="ai learning">
+                            <div class="proj-head">
+                                <h3>Retriv</h3>
+                            </div>
+                            <p>A knowledge retrieval system that combines BM25 keyword search, vector retrieval,
                                 reranking, and RAG to deliver context-aware answers</p>
-                            <div class="chips"><span class="chip">RAG</span><span class="chip">FastAPI</span><span class="chip">React</span><span
-                                    class="chip">Claude</span><span class="chip">Azure</span><span class="chip">Docker</span></div>
+                            <div class="chips"><span class="chip">RAG</span><span class="chip">FastAPI</span><span
+                                    class="chip">React</span><span class="chip">Claude</span><span
+                                    class="chip">Azure</span><span class="chip">Docker</span></div>
                             <div class="links"><a href="https://github.com/madhvi-n/knowledge-retrieval-system"
                                     target="_blank" rel="noopener">GitHub ↗</a></div>
                         </article>
                         <article class="proj" data-t="ai learning">
-                            <div class="proj-head"><h3>AI Roadmap Generator</h3></div>
+                            <div class="proj-head">
+                                <h3>AI Roadmap Generator</h3>
+                            </div>
                             <p>AI-powered learning path generator using OpenAI/Mistral. Supports Google OAuth and GitHub
                                 export.</p>
                             <div class="chips"><span class="chip">FastAPI</span><span class="chip">React</span><span
@@ -1560,7 +2013,9 @@
                                     target="_blank" rel="noopener">GitHub ↗</a></div>
                         </article>
                         <article class="proj" data-t="backend learning">
-                            <div class="proj-head"><h3>SnapLink</h3></div>
+                            <div class="proj-head">
+                                <h3>SnapLink</h3>
+                            </div>
                             <p>URL shortener with link tracking, built with a Django backend, Redis and a React
                                 frontend.</p>
                             <div class="chips"><span class="chip">Django</span><span class="chip">Redis</span><span
@@ -1569,7 +2024,9 @@
                                     rel="noopener">Demo ↗</a></div>
                         </article>
                         <article class="proj" data-t="backend learning">
-                            <div class="proj-head"><h3>Django Reddit</h3></div>
+                            <div class="proj-head">
+                                <h3>Django Reddit</h3>
+                            </div>
                             <p>Feature-rich Reddit clone with Django backend and Angular frontend.</p>
                             <div class="chips"><span class="chip">Django</span><span class="chip">Angular</span><span
                                     class="chip">DRF</span></div>
@@ -1577,7 +2034,9 @@
                                     rel="noopener">GitHub ↗</a></div>
                         </article>
                         <article class="proj" data-t="backend learning">
-                            <div class="proj-head"><h3>Postify</h3></div>
+                            <div class="proj-head">
+                                <h3>Postify</h3>
+                            </div>
                             <p>Blogging app powered by Django with GraphQL for content management.</p>
                             <div class="chips"><span class="chip">Django</span><span class="chip">PostgreSQL</span><span
                                     class="chip">GraphQL</span></div>
@@ -1644,7 +2103,9 @@
                 <h2>Certifications</h2>
                 <p class="sub">Credentials I’ve picked up along the way.</p>
                 <div class="certs">
-                    <a class="cert" href="https://www.coursera.org/account/accomplishments/professional-cert/48KSG5IF0F2W" target="_blank" rel="noopener">
+                    <a class="cert"
+                        href="https://www.coursera.org/account/accomplishments/professional-cert/48KSG5IF0F2W"
+                        target="_blank" rel="noopener">
                         <span class="cert-icon" aria-hidden="true">AWS</span>
                         <div>
                             <h3>AWS Cloud Support Associate</h3>
@@ -1652,7 +2113,8 @@
                             <small>Professional Certificate · 2025</small>
                         </div>
                     </a>
-                    <a class="cert" href="https://www.coursera.org/account/accomplishments/verify/3Y3X3DBPZ18V" target="_blank" rel="noopener">
+                    <a class="cert" href="https://www.coursera.org/account/accomplishments/verify/3Y3X3DBPZ18V"
+                        target="_blank" rel="noopener">
                         <span class="cert-icon" aria-hidden="true">AWS</span>
                         <div>
                             <h3>Containerized Applications on AWS</h3>
@@ -1660,12 +2122,31 @@
                             <small>Course · 2025</small>
                         </div>
                     </a>
-                    <a class="cert" href="https://www.coursera.org/account/accomplishments/specialization/6Y1XZHI4Z5K7" target="_blank" rel="noopener">
+                    <a class="cert" href="https://www.coursera.org/account/accomplishments/specialization/6Y1XZHI4Z5K7"
+                        target="_blank" rel="noopener">
                         <span class="cert-icon" aria-hidden="true">IBM</span>
                         <div>
                             <h3>Vector Database Fundamentals</h3>
                             <small>IBM via Coursera</small>
                             <small>Specialization · 2025</small>
+                        </div>
+                    </a>
+                    <a class="cert" href="https://www.coursera.org/account/accomplishments/verify/GHQWGIR135A4"
+                        target="_blank" rel="noopener">
+                        <span class="cert-icon" aria-hidden="true">GCP</span>
+                        <div>
+                            <h3>Google Cloud Fundamentals: Core Infrastructure</h3>
+                            <small>Google Cloud via Coursera</small>
+                            <small>Course · 2025</small>
+                        </div>
+                    </a>
+                    <a class="cert" href="https://www.coursera.org/account/accomplishments/verify/2YQCOJFY5U0D"
+                        target="_blank" rel="noopener">
+                        <span class="cert-icon" aria-hidden="true">GCP</span>
+                        <div>
+                            <h3>Essential Google Cloud Infrastructure: Foundation</h3>
+                            <small>Google Cloud via Coursera</small>
+                            <small>Course · 2025</small>
                         </div>
                     </a>
                 </div>
@@ -1709,7 +2190,7 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" />
-                            </svg>Résumé</a>
+                            </svg>Resume</a>
                     </div>
                 </div>
             </div>
